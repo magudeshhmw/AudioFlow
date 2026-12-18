@@ -8,6 +8,14 @@ set -euo pipefail
 cd "$(dirname "$0")/../mobile"
 
 echo "== 1/3 Java 17 =="
+# Android Studio brings its own Java; use it when java isn't on the PATH
+if [ -z "${JAVA_HOME:-}" ]; then
+  for j in "/Applications/Android Studio.app/Contents/jbr/Contents/Home" "$HOME/Applications/Android Studio.app/Contents/jbr/Contents/Home" \
+           "/opt/android-studio/jbr" "$HOME/android-studio/jbr" "/c/Program Files/Android/Android Studio/jbr"; do
+    [ -x "$j/bin/java" ] && export JAVA_HOME="$j" && break
+  done
+fi
+[ -n "${JAVA_HOME:-}" ] && export PATH="$JAVA_HOME/bin:$PATH"
 if ! java -version 2>&1 | grep -qE 'version "(17|21)'; then
   echo "Java 17 not found. Install it (e.g. 'brew install --cask temurin@17' on Mac, 'sudo apt install openjdk-17-jdk' on Ubuntu)"
   echo "or install Android Studio and set JAVA_HOME to its bundled JDK."; exit 1

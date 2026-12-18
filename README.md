@@ -1,150 +1,341 @@
+<div align="center">
+
 # AudioFlow
 
 **Your sound. Every device. One control.**
 
-AudioFlow plays your computer's sound on **several speakers and headphones at the same time**: Bluetooth, USB, wired or HDMI, each with its own volume. The Android app is a remote control for the PC and can send your phone's sound to all of the PC's speakers.
+Play your PC's sound on several speakers and headphones at once (Bluetooth, USB, wired, HDMI), each with its own volume, delay and channel, and control everything from your Android phone.
 
-<p align="center">
-  <img src="docs/images/windows-tour.gif" alt="Tour of the AudioFlow Windows app" width="760"><br>
-  <em>Windows app: home, devices, routing, media, equalizer, phone sync, shutdown choices</em>
-</p>
-<p align="center">
-  <img src="docs/images/phone-tour.gif" alt="Tour of the AudioFlow Android app" width="300"><br>
-  <em>Android app: home, devices, PC remote control, sync</em>
-</p>
+[![Release](https://img.shields.io/github/v/release/magudeshhmw/AudioFlow?label=release&color=2f5bff)](https://github.com/magudeshhmw/AudioFlow/releases/latest)
+[![Windows](https://img.shields.io/badge/Windows-10%201809%2B%20%7C%2011-0078D4?logo=windows&logoColor=white)](#compatibility)
+[![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)](#compatibility)
+[![.NET](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)](#tech-stack)
+[![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white)](#tech-stack)
 
----
+[**Download**](#downloads) · [Features](#features) · [Install](#installation) · [Local setup](#local-setup-from-source) · [Architecture](#architecture) · [Roadmap](#roadmap)
 
-## What it does
+<br>
+<img src="docs/images/windows-tour.gif" alt="AudioFlow Windows app tour" width="780">
+<br><sub>Windows app: home · devices · routing · media · equalizer · phone sync · shutdown</sub>
+<br><br>
+<img src="docs/images/phone-tour.gif" alt="AudioFlow Android app tour" width="290">
+<br><sub>Android app: home · devices · PC remote · sync</sub>
 
-| On the PC (Windows) | On the phone (Android) |
-|---|---|
-| Plays your sound on 2, 3 or more devices at once | **PC remote**: play / pause / next, master volume, each PC device on/off, volume and mute, start/stop, shut down |
-| Own volume, mute and on/off switch per device; master volume follows the keyboard volume keys | **Play phone sound on PC**: your phone's music plays on every speaker connected to the PC |
-| Left / right / center / stereo per device (for example soundbar = left, speaker = right) | **Also play on this phone's speaker**: one Bluetooth device and the phone's speaker together |
-| Fixes echo between speakers: per-device delay in 1 ms steps, or measure it with the microphone | Lists the phone's speakers and headphones; **Add a device** |
-| Media controls, equalizer, scenes, mini player, tray icon | Pull down on any screen to refresh |
-| Reconnects your Bluetooth devices by itself; at shutdown asks whether to disconnect them | Pairs with the PC using a 6-digit code; everything stays on your Wi-Fi, encrypted |
+</div>
 
 ---
 
-## Download and install (no programming needed)
+## Table of contents
+- [Features](#features)
+- [Screenshots](#screenshots)
+- [Installation](#installation)
+- [Quick start](#quick-start)
+- [Local setup from source](#local-setup-from-source): [Windows](#windows) · [macOS](#macos) · [Linux](#linux)
+- [Architecture](#architecture)
+- [Tech stack](#tech-stack)
+- [Project structure](#project-structure)
+- [Testing](#testing)
+- [Compatibility](#compatibility)
+- [Known limitations](#known-limitations)
+- [Security and privacy](#security-and-privacy)
+- [Troubleshooting](#troubleshooting)
+- [Roadmap](#roadmap)
+- [Downloads](#downloads)
+- [Author](#author)
 
-Go to **[Releases](../../releases/latest)** and download **`AudioFlow-downloads.zip`** (everything in one file), or just the file you need:
+---
 
-| File | For |
+## Features
+
+### Windows app
+| | |
 |---|---|
-| `AudioFlow-Setup-1.0.0.exe` | Windows 10/11, normal 64-bit PCs (most PCs) |
-| `AudioFlow-Setup-1.0.0-x86.exe` | Older 32-bit Windows 10 |
-| `AudioFlow-Setup-1.0.0-arm64.exe` | Windows on ARM (Snapdragon laptops) |
-| `AudioFlow-0.7.0.apk` | Android 8 or newer (sound features need Android 10+) |
-| macOS | Not available yet (see [Roadmap](#roadmap)) |
+| 🔊 **Multi-device playback** | System audio on 2, 3 or more outputs at the same time, captured with WASAPI loopback (no virtual driver, no Voicemeeter) |
+| 🎚️ **Per-device control** | Own volume (the device's real Windows volume), mute, on/off switch; **Master** follows the keyboard volume keys both ways |
+| ↔️ **Channel roles** | Left / Right / Center / Stereo per device, e.g. soundbar = left, speaker = right |
+| ⏱️ **Echo-free alignment** | Per-device delay in 1 ms steps, or **mic-measured alignment**: chirps are played and timed by FFT cross-correlation |
+| 🔁 **Clock drift correction** | Each output has its own resampler and drift controller so devices don't slowly fall out of sync |
+| 🎵 **Media & sound** | Media sessions (play/pause/next), 10-band EQ, bass boost, scenes, mini player, tray icon |
+| 🔵 **Bluetooth care** | Reconnects saved devices; at shutdown asks: *disconnect Bluetooth devices* or *keep connected* |
+| ⭐ **Main device** | Make any output the Windows default from inside the app |
+
+### Android app
+| | |
+|---|---|
+| 🖥️ **PC remote** | Play/pause/next, master volume and mute, each PC device's switch/volume/mute, start/stop, shut down the PC app |
+| 📡 **Phone sound on PC** | Captures the phone's media audio (Android 10+) and streams it to the PC, which plays it on every device |
+| 📱 **Phone speaker + Bluetooth** | Plays a copy on the phone's own speaker while Android plays on the Bluetooth device, with delay matching |
+| 🔐 **Secure pairing** | 6-digit code shown on both screens, pinned keys, TLS. Everything stays on your local Wi-Fi |
+| 🔎 **Find my PC** | Automatic discovery on the Wi-Fi; manual address as fallback. Pull down to refresh on every screen |
+
+---
+
+## Screenshots
+
+| | |
+|:---:|:---:|
+| <img src="docs/images/windows-home.png" width="420"> | <img src="docs/images/windows-devices.png" width="420"> |
+| Home | Devices: volume, switch, channel role, main device |
+| <img src="docs/images/windows-routing.png" width="420"> | <img src="docs/images/windows-sync.png" width="420"> |
+| Routing: source → outputs, health, latency | Sync Center: pairing phones |
+
+| | | | |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/images/phone-home.png" width="190"> | <img src="docs/images/phone-devices.png" width="190"> | <img src="docs/images/phone-pc-remote.png" width="190"> | <img src="docs/images/phone-pc-devices.png" width="190"> |
+| Home | Devices | PC remote | PC devices & shutdown |
+
+---
+
+## Installation
+
+> Want the files right away? Jump to **[Downloads](#downloads)**.
 
 ### Windows
-1. Run the `AudioFlow-Setup-…exe` file.
-2. If Windows says **"Windows protected your PC"**, click **More info → Run anyway** (the installer isn't code-signed yet).
-3. It installs for your account only (no admin rights, no drivers) and opens.
-4. The first time you connect a phone, Windows asks whether AudioFlow may use the network: click **Allow**.
+1. Download **`AudioFlow-Setup-1.0.0.exe`** (or the x86 / ARM64 variant for those PCs).
+2. Run it. If Windows shows *"Windows protected your PC"*, choose **More info → Run anyway** (the installer is not code-signed yet).
+3. It installs per user: no admin rights, no drivers. AudioFlow opens when it's done.
+4. The first time a phone connects, Windows Firewall asks about network access: click **Allow**.
 
-To remove: **Settings → Apps → Installed apps → AudioFlow → Uninstall**.
+Uninstall: **Settings → Apps → Installed apps → AudioFlow → Uninstall**.
 
 ### Android
-1. Copy the `.apk` to the phone (or download it on the phone) and open it.
-2. Android asks to allow installing from this source: allow it, then **Install**. If Play Protect asks, choose **Install anyway** (the app isn't on the Play Store yet).
-3. Open AudioFlow. It asks for permissions only when you use a feature that needs them.
+1. Download **`AudioFlow-0.7.0.apk`** on the phone (or copy it over).
+2. Open it, allow installing from that source, then **Install**. If Play Protect asks, choose **Install anyway**.
+3. Permissions are asked only when you use a feature that needs them.
+
+### macOS
+No native macOS app yet (see [Roadmap](#roadmap)). Meanwhile macOS can play to several outputs with its built-in **Multi-Output Device**: *Audio MIDI Setup → + → Create Multi-Output Device*. On a Mac you can build and install the **Android app** from source; see [macOS local setup](#macos).
 
 ---
 
 ## Quick start
 
-**PC only (3 steps)**
-1. Press **Add device** and tick the speakers and headphones you want.
-2. Set each device's volume.
-3. Press **Start**. Your sound now plays on all of them.
+**PC: three steps**
+1. **Add device** → tick your speakers and headphones.
+2. Set each device's volume (and Left / Right if you like).
+3. **Start**: the sound now plays on all of them.
 
-**Connect the phone**
+Hear an echo between speakers in the same room? Turn on **Speakers in the same room** and press **Measure**.
+
+**Connect your phone**
 1. PC: **Sync Center → Pair a phone**.
-2. Phone (same Wi-Fi): **Sync → Find my PC** → tap your PC. (Or type the address the PC shows.)
-3. Both screens show a 6-digit number. If they match, press **Same number / Yes** on both.
-4. Phone: open the **PC** tab to control the PC, or **Sync → Play phone sound on PC**.
-
-| | |
-|---|---|
-| <img src="docs/images/windows-devices.png" width="430"> | <img src="docs/images/windows-routing.png" width="430"> |
-| Devices: own volume, switch, left/right, main device | Routing: source → outputs, health, delay |
-| <img src="docs/images/phone-pc-remote.png" width="200"> <img src="docs/images/phone-devices.png" width="200"> | <img src="docs/images/windows-sync.png" width="430"> |
-| Phone: PC remote · devices | PC: pairing a phone |
+2. Phone (same Wi-Fi): **Sync → Find my PC** → tap your PC.
+3. Both screens show the same 6 digits → confirm on both.
+4. Phone **PC** tab = remote control · **Sync → Play phone sound on PC** = phone audio on every PC speaker.
 
 ---
 
-## Good to know (honest limits)
+## Local setup from source
 
-- **One phone can't play to several Bluetooth devices.** Android sends media sound to one Bluetooth device at a time; no app can change that. Options: the phone's own *Dual audio* setting (some Samsung, Xiaomi, OnePlus, realme, OPPO, vivo phones), AudioFlow's *Also play on this phone's speaker*, or *Play phone sound on PC* (any number of devices).
-- **Delay:** Bluetooth plays about 0.1–0.3 s later than wired. If you hear an echo, turn on **Speakers in the same room** and press **Measure**, or set the delay per device. Phone sound on the PC arrives about a quarter second after the phone.
-- **Bluetooth radio limit:** most laptops manage 2–3 Bluetooth headphones at once; more may stutter.
-- **Some apps block sound capture** (some video apps). Their sound then isn't sent to the PC or the phone speaker.
-- **Several videos in one browser** appear to Windows as one player, so they can't be paused one by one from AudioFlow.
-- **Your settings:** AudioFlow never changes your Windows default device by itself (only when you press *Make main device*).
-
-| Windows | Android |
-|---|---|
-| Windows 11, Windows 10 version 1809 or newer · x64, x86, ARM64 · no .NET install needed | Android 8–16. Phone sound features: Android 10+ |
-
-Details: [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
-
-**Problems?** PC: **Settings → Diagnostics → Copy report**; logs in `%LOCALAPPDATA%\AudioFlow\logs`. Phone: pull down to refresh; on Sync press **Disconnect** then **Connect**.
-
----
-
-## Run from the source code (developers)
-
-Clone the code:
 ```bash
 git clone https://github.com/magudeshhmw/AudioFlow.git
 cd AudioFlow
 ```
 
-### Windows app: one script
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\setup-windows.ps1          # installs .NET 10 SDK if missing, builds, starts AudioFlow
-powershell -ExecutionPolicy Bypass -File .\scripts\setup-windows.ps1 -Test    # ...and runs the tests first
-powershell -ExecutionPolicy Bypass -File .\scripts\setup-windows.ps1 -Installer  # builds artifacts\AudioFlow-Setup-*.exe
-```
-The script installs the official .NET 10 SDK into your user folder (no admin), so you don't need to install anything first.
-Manual way: install the [.NET 10 SDK](https://dotnet.microsoft.com/download), then `dotnet build AudioFlow.slnx`, `dotnet test tests/AudioFlow.Tests`, `dotnet run --project src/AudioFlow.App`.
+### Windows
+Runs the Windows app and builds the Android app. Requirements: Windows 10 1809+ / 11 and [Git](https://git-scm.com/download/win) (`winget install Git.Git`).
 
-### Android app: one script (Windows, macOS or Linux)
-Install [Android Studio](https://developer.android.com/studio) once (it brings Java 17 and the Android SDK). Then:
+**Windows app: one command**
+```powershell
+# installs the .NET 10 SDK into your user folder if missing (no admin), builds, starts AudioFlow
+powershell -ExecutionPolicy Bypass -File .\scripts\setup-windows.ps1
+
+# options
+powershell -ExecutionPolicy Bypass -File .\scripts\setup-windows.ps1 -Test        # run all tests first
+powershell -ExecutionPolicy Bypass -File .\scripts\setup-windows.ps1 -Installer   # build artifacts\AudioFlow-Setup-*.exe
+```
+
+<details>
+<summary>Manual commands (without the script)</summary>
+
+```powershell
+winget install Microsoft.DotNet.SDK.10
+dotnet build AudioFlow.slnx -c Release
+dotnet test tests\AudioFlow.Tests
+dotnet test tests\AudioFlow.Sync.Tests
+dotnet run --project src\AudioFlow.App -c Release
+# installer for other CPUs
+powershell -File build\build-installer.ps1 -Runtime win-x64     # or win-x86 / win-arm64
+```
+</details>
+
+**Android app on Windows**
+```powershell
+winget install Google.AndroidStudio        # once: brings Java 17 + Android SDK (open it once to finish setup)
+powershell -ExecutionPolicy Bypass -File .\scripts\setup-android.ps1             # build the APK
+powershell -ExecutionPolicy Bypass -File .\scripts\setup-android.ps1 -Install    # build + install on a USB phone
+```
+
+### macOS
+Builds and installs the **Android app** (the Windows app needs Windows; on Apple-silicon Macs a Windows 11 ARM VM can run the ARM64 installer). Requirements: [Homebrew](https://brew.sh).
+
 ```bash
-./scripts/setup-android.sh             # macOS / Linux: builds mobile/app/build/outputs/apk/debug/app-debug.apk
-./scripts/setup-android.sh --install   # ...and installs it on a USB-connected phone (USB debugging on)
-```
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\setup-android.ps1 -Install   # Windows
-```
-Or open the `mobile` folder in Android Studio and press ▶ Run. Tests: `cd mobile && ./gradlew test`.
+# once: Android Studio (includes Java 17); open it once so it downloads the Android SDK
+brew install --cask android-studio
 
-Release builds are signed with the owner's key, which isn't in the repository; your own builds are debug builds and can't update an installed release copy (uninstall it first).
+# build the APK
+chmod +x scripts/setup-android.sh
+./scripts/setup-android.sh
 
-### Project layout
-| Folder | What's inside |
-|---|---|
-| `src/AudioFlow.Core` | Audio engine: Windows audio (WASAPI) capture and playback, resampling, drift correction, delay, calibration |
-| `src/AudioFlow.App` | Windows app (WPF) |
-| `src/AudioFlow.Protocol`, `src/AudioFlow.Sync` | Phone ↔ PC messages, pairing and encrypted link |
-| `src/AudioFlow.Poc` | `afpoc` command-line hardware test tool |
-| `mobile/` | Android app (Kotlin, Jetpack Compose) with its own protocol and sync modules |
-| `protocol/` | Protocol specs and shared test vectors (the C# and Kotlin tests read the same files) |
-| `tests/` | C# tests |
-| `scripts/`, `build/` | Setup scripts, installer build |
-| `docs/` | Architecture, features, plan, compatibility, test strategy |
+# build + install on a phone connected by USB (Developer options → USB debugging on)
+./scripts/setup-android.sh --install
+```
+
+<details>
+<summary>Without Android Studio (command-line only)</summary>
+
+```bash
+brew install --cask temurin@17 android-commandlinetools
+export ANDROID_HOME="$(brew --prefix)/share/android-commandlinetools"
+sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+yes | sdkmanager --licenses
+./scripts/setup-android.sh --install
+```
+</details>
+
+### Linux
+```bash
+sudo apt install openjdk-17-jdk          # or install Android Studio
+export ANDROID_HOME="$HOME/Android/Sdk"   # where Android Studio puts the SDK
+./scripts/setup-android.sh --install
+```
+
+> **Note:** release APKs are signed with the owner's key, which isn't in this repository. Your local builds are debug builds and can't update an installed release copy: uninstall it first.
 
 ---
 
-## Roadmap
-- macOS app (needs a Mac to build and test; macOS has a built-in *Multi-Output Device* in Audio MIDI Setup that does the basic job meanwhile).
-- PC → phone sound (phone as a speaker); phone controlling PC is done.
-- Code-signed Windows installer (no SmartScreen warning) and a Play Store release.
-- Measured sync between phone and PC speakers.
+## Architecture
 
-Full plan and status: [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md).
+```mermaid
+flowchart LR
+    subgraph PC["Windows PC"]
+        APP["Apps (YouTube, Spotify…)"] --> DEF["Default output<br/>(main device)"]
+        DEF -. "WASAPI loopback" .-> CAP["Capture<br/>ring buffer"]
+        CAP --> O1["Output stream<br/>resample · drift · delay · role · gain"]
+        CAP --> O2["Output stream"]
+        CAP --> O3["Output stream"]
+        O1 --> D1["🎧 Bluetooth"]
+        O2 --> D2["🔊 USB / wired"]
+        O3 --> D3["📺 HDMI"]
+        SRV["Sync server<br/>TLS WebSocket :47820<br/>discovery UDP :47821"]
+    end
+    subgraph PHONE["Android phone"]
+        UI["Compose UI<br/>PC remote · devices"] <--> CL["Sync client"]
+        MP["Playback capture<br/>(MediaProjection)"] --> CL
+        MP --> SPK["Phone speaker copy"]
+    end
+    CL <-- "commands · state · audio packets" --> SRV
+    SRV --> PLAY["Phone audio player"] --> DEF
+```
+
+- **Engine:** one loopback capture of the default device feeds a ring buffer; every extra output reads it through its own Hermite resampler with a drift controller, delay line, channel-role matrix and gain ramp. The main device plays directly from Windows.
+- **Sync:** a versioned JSON protocol (hello, inventory, command → ack, events) over TLS with pinned certificates after 6-digit pairing; binary audio packets on the same session. C# and Kotlin implementations are checked against the same test vectors.
+- Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [protocol/PROTOCOL.md](protocol/PROTOCOL.md) · [protocol/PAIRING.md](protocol/PAIRING.md) · [protocol/AUDIO.md](protocol/AUDIO.md)
+
+## Tech stack
+| Area | Technology |
+|---|---|
+| Windows app | C# · .NET 10 · WPF · WASAPI / Core Audio COM interop · Windows media session API |
+| Audio DSP | Hermite resampling, drift control, FFT cross-correlation, biquad EQ (all in-house) |
+| Android app | Kotlin · Jetpack Compose · Material 3 · AudioPlaybackCapture · AudioTrack routing |
+| Link | TLS WebSocket · ECDSA P-256 keys · 6-digit pairing · UDP discovery |
+| Packaging | Self-contained single-folder installer (x64 / x86 / ARM64) · signed APK (v2) |
+
+## Project structure
+```
+AudioFlow/
+├── src/
+│   ├── AudioFlow.Core/       # audio engine, DSP, calibration, device discovery
+│   ├── AudioFlow.App/        # Windows app (WPF)
+│   ├── AudioFlow.Protocol/   # message model + strict codec
+│   ├── AudioFlow.Sync/       # pairing, TLS server/client, discovery
+│   └── AudioFlow.Poc/        # afpoc: command-line hardware test tool
+├── mobile/                   # Android app (app, protocol, sync modules)
+├── protocol/                 # specs + shared test vectors (C# and Kotlin)
+├── tests/                    # C# tests
+├── scripts/                  # one-command local setup
+├── build/                    # installer build
+└── docs/                     # architecture, plan, compatibility, test strategy
+```
+
+## Testing
+```powershell
+dotnet test tests\AudioFlow.Tests          # engine, DSP, calibration, protocol vectors
+dotnet test tests\AudioFlow.Sync.Tests     # pairing, TLS session, audio link, discovery
+```
+```bash
+cd mobile && ./gradlew test                # Kotlin protocol vectors, pairing, phone commands
+```
+Current status: **89 C# tests** and **26 Android tests** pass (1 more Android test runs only against a live PC host). Hardware checks use `afpoc` (`dotnet run --project src/AudioFlow.Poc -- volumes`). See [docs/TEST_STRATEGY.md](docs/TEST_STRATEGY.md).
+
+## Compatibility
+| Platform | Supported | Notes |
+|---|---|---|
+| Windows 11 | ✅ | All versions |
+| Windows 10 | ✅ 1809+ | x64, x86, ARM64 installers; no .NET install needed |
+| Windows 8.1 / 7 | ❌ | Not supported by .NET 10 |
+| Android 10–16 | ✅ | All features |
+| Android 8–9 | ⚠️ | Everything except phone-sound features |
+| macOS | ⏳ | Planned; use the built-in Multi-Output Device meanwhile |
+
+Full matrix: [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
+
+## Known limitations
+- **One Android phone plays media to only one Bluetooth device.** This is an Android rule, not an app limit. Workarounds: the phone's *Dual audio* setting (some brands), AudioFlow's phone-speaker copy, or *Play phone sound on PC* (any number of devices).
+- Bluetooth adds 100–300 ms of delay; use **Measure** or per-device delay to line devices up. Phone audio on the PC arrives about 0.25 s after the phone.
+- Laptop Bluetooth radios usually handle 2–3 audio devices at once.
+- Some apps forbid audio capture; their sound isn't sent.
+- Several videos in one browser appear to Windows as a single media session.
+
+## Security and privacy
+- No cloud, no accounts, no telemetry: the phone and PC talk only on your local network.
+- Pairing requires confirming the same 6-digit code on both screens; keys are pinned afterwards, and the link is TLS-encrypted.
+- The PC's key is protected with Windows DPAPI for your user account. Unpair a phone any time in Sync Center.
+- AudioFlow never changes your Windows default device on its own; only when you press **Make main device**.
+
+## Troubleshooting
+| Problem | Fix |
+|---|---|
+| Phone can't find the PC | Same Wi-Fi? Allow AudioFlow in Windows Firewall. Some routers isolate devices: type the PC address shown in Sync Center |
+| Echo between speakers | Turn on *Speakers in the same room* → **Measure**, or adjust delay per device |
+| A device says *Not connected* | Switch it on, bring it closer, press **Connect** / **Reconnect all** |
+| SmartScreen warning | **More info → Run anyway** (installer not code-signed yet) |
+| APK won't install over an older copy | Uninstall the old AudioFlow first (different signing key) |
+
+PC diagnostics: **Settings → Diagnostics → Copy report** · logs in `%LOCALAPPDATA%\AudioFlow\logs`.
+
+## Roadmap
+- [x] Multi-device playback, per-device volume / delay / channel role, mic-measured alignment
+- [x] Android app: PC remote, phone sound on PC, phone speaker + Bluetooth
+- [x] Secure pairing and encrypted link
+- [ ] PC sound to the phone (phone as a speaker)
+- [ ] Native macOS app
+- [ ] Code-signed Windows installer and Google Play release
+- [ ] Measured sync between phone and PC speakers
+
+Status per phase: [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md).
+
+---
+
+## Downloads
+
+**Latest release: [v1.0.0](https://github.com/magudeshhmw/AudioFlow/releases/tag/v1.0.0)**
+
+| File | Platform | Size | Direct link |
+|---|---|---|---|
+| 📦 **All files in one zip** | Windows + Android | 214 MB | [AudioFlow-downloads.zip](https://github.com/magudeshhmw/AudioFlow/releases/download/v1.0.0/AudioFlow-downloads.zip) |
+| 🪟 Windows installer (64-bit, most PCs) | Windows 10 1809+ / 11 | 71 MB | [AudioFlow-Setup-1.0.0.exe](https://github.com/magudeshhmw/AudioFlow/releases/download/v1.0.0/AudioFlow-Setup-1.0.0.exe) |
+| 🪟 Windows installer (32-bit) | Windows 10 x86 | 66 MB | [AudioFlow-Setup-1.0.0-x86.exe](https://github.com/magudeshhmw/AudioFlow/releases/download/v1.0.0/AudioFlow-Setup-1.0.0-x86.exe) |
+| 🪟 Windows installer (ARM) | Windows on ARM | 66 MB | [AudioFlow-Setup-1.0.0-arm64.exe](https://github.com/magudeshhmw/AudioFlow/releases/download/v1.0.0/AudioFlow-Setup-1.0.0-arm64.exe) |
+| 🤖 Android app | Android 8.0+ | 11 MB | [AudioFlow-0.7.0.apk](https://github.com/magudeshhmw/AudioFlow/releases/download/v1.0.0/AudioFlow-0.7.0.apk) |
+| 🍎 macOS | — | — | Not available yet |
+
+All releases: [github.com/magudeshhmw/AudioFlow/releases](https://github.com/magudeshhmw/AudioFlow/releases)
+
+---
+
+## Author
+
+Designed and developed by **[Magudesh](https://github.com/magudeshhmw)**.
+
+Issues and ideas are welcome: [open an issue](https://github.com/magudeshhmw/AudioFlow/issues).
