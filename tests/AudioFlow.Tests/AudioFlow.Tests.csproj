@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="MSTest" Version="4.0.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
+    <ProjectReference Include="..\..\src\AudioFlow.Core\AudioFlow.Core.csproj" />
+    <ProjectReference Include="..\..\src\AudioFlow.Protocol\AudioFlow.Protocol.csproj" />
+  </ItemGroup>
+</Project>

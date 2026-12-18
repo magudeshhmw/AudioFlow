@@ -1,0 +1,15 @@
+{
+  "protocol": "audioflow",
+  "v": 1,
+  "type": "event",
+  "id": "m-0016",
+  "ts": 1766050000000,
+  "from": "pc-7f3a9c2e",
+  "body": {
+    "kind": "room_calibrated",
+    "whatever": [
+      1,
+      2
+    ]
+  }
+}

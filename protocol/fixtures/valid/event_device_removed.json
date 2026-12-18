@@ -1,0 +1,12 @@
+{
+  "protocol": "audioflow",
+  "v": 1,
+  "type": "event",
+  "id": "m-0012",
+  "ts": 1766050000000,
+  "from": "pc-7f3a9c2e",
+  "body": {
+    "kind": "device_removed",
+    "device_id": "pc-7f3a9c2e/{0.0.0.00000000}.{9a1b2c3d-0000-4000-8000-000000000001}"
+  }
+}

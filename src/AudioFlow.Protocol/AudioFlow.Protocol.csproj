@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Platform-neutral: no Windows APIs. Shared message model for AudioFlow nodes (see protocol/PROTOCOL.md). -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>AudioFlow.Protocol</RootNamespace>
+  </PropertyGroup>
+</Project>

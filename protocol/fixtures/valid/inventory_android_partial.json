@@ -1,0 +1,37 @@
+{
+  "protocol": "audioflow",
+  "v": 1,
+  "type": "inventory",
+  "id": "m-a02",
+  "ts": 1766050000000,
+  "from": "android-51be0d44",
+  "body": {
+    "revision": 3,
+    "complete": false,
+    "devices": [
+      {
+        "device_id": "android-51be0d44/bt:A4:C1:38:00:11:22",
+        "owner_id": "android-51be0d44",
+        "platform": "android",
+        "display_name": "Phone earbuds",
+        "manufacturer": "Generic",
+        "model": "TWS-1",
+        "device_category": "tws_earbuds",
+        "connection_type": "bluetooth",
+        "connection_status": "pairing_mode",
+        "volume": 40,
+        "muted": null,
+        "capabilities": [
+          "volume_control",
+          "audio_output",
+          "quantum_link"
+        ],
+        "last_updated": 1766050001000,
+        "compatibility_status": "supported"
+      }
+    ],
+    "removed": [
+      "android-51be0d44/usb:speaker-1"
+    ]
+  }
+}

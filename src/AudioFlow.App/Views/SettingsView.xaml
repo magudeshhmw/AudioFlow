@@ -1,0 +1,165 @@
+<UserControl x:Class="AudioFlow.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <Style x:Key="Row" TargetType="Border">
+            <Setter Property="Padding" Value="0,12"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Divider}"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+        </Style>
+        <Style x:Key="RowTitle" TargetType="TextBlock" BasedOn="{StaticResource Body}">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+    </UserControl.Resources>
+    <StackPanel>
+
+        <!-- General -->
+        <Grid Margin="0,0,0,18">
+            <Border Style="{StaticResource ShadowLayer}"/>
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="General" Style="{StaticResource SectionTitle}" Margin="0,0,0,6"/>
+                    <Border Style="{StaticResource Row}">
+                        <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding StartWithWindows}">
+                            <StackPanel><TextBlock Text="Start with Windows" Style="{StaticResource RowTitle}"/>
+                                <TextBlock Text="Opens AudioFlow when you sign in." Style="{StaticResource Caption}"/></StackPanel>
+                        </CheckBox>
+                    </Border>
+                    <Border Style="{StaticResource Row}">
+                        <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding StartMinimized}">
+                            <StackPanel><TextBlock Text="Start in the system tray" Style="{StaticResource RowTitle}"/>
+                                <TextBlock Text="When started with Windows, stay hidden in the tray." Style="{StaticResource Caption}"/></StackPanel>
+                        </CheckBox>
+                    </Border>
+                    <Border Style="{StaticResource Row}">
+                        <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding MinimizeToTray}">
+                            <StackPanel><TextBlock Text="Keep playing in the tray when closed" Style="{StaticResource RowTitle}"/>
+                                <TextBlock Text="Closing the window hides it; exit from the tray icon." Style="{StaticResource Caption}"/></StackPanel>
+                        </CheckBox>
+                    </Border>
+                    <Border Style="{StaticResource Row}" BorderThickness="0">
+                        <DockPanel>
+                            <ComboBox DockPanel.Dock="Right" Width="160" SelectedValue="{Binding Theme}" SelectedValuePath="Tag">
+                                <ComboBoxItem Content="Light" Tag="Light"/>
+                                <ComboBoxItem Content="Dark" Tag="Dark"/>
+                                <ComboBoxItem Content="Use Windows setting" Tag="System"/>
+                            </ComboBox>
+                            <StackPanel><TextBlock Text="Theme" Style="{StaticResource RowTitle}"/>
+                                <TextBlock Text="Light is the default." Style="{StaticResource Caption}"/></StackPanel>
+                        </DockPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Devices -->
+        <Grid Margin="0,0,0,18">
+            <Border Style="{StaticResource ShadowLayer}"/>
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Devices" Style="{StaticResource SectionTitle}" Margin="0,0,0,6"/>
+                    <Border Style="{StaticResource Row}">
+                        <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding RememberDevices}">
+                            <StackPanel><TextBlock Text="Remember my devices" Style="{StaticResource RowTitle}"/>
+                                <TextBlock Text="Restore the device group, volumes and delays next time." Style="{StaticResource Caption}"/></StackPanel>
+                        </CheckBox>
+                    </Border>
+                    <Border Style="{StaticResource Row}">
+                        <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding AutoReconnect}">
+                            <StackPanel><TextBlock Text="Automatically resume devices" Style="{StaticResource RowTitle}"/>
+                                <TextBlock Text="When a device drops out and comes back, AudioFlow starts sending audio to it again." Style="{StaticResource Caption}"/></StackPanel>
+                        </CheckBox>
+                    </Border>
+                    <Border Style="{StaticResource Row}">
+                        <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding ConnectBluetoothOnStart}">
+                            <StackPanel><TextBlock Text="Connect Bluetooth devices when playback starts" Style="{StaticResource RowTitle}"/>
+                                <TextBlock Text="Asks paired devices in your group to connect. They must be switched on and in range." Style="{StaticResource Caption}"/></StackPanel>
+                        </CheckBox>
+                    </Border>
+                    <Border Style="{StaticResource Row}">
+                        <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding ReconnectOnLaunch}">
+                            <StackPanel><TextBlock Text="Reconnect my devices when AudioFlow opens" Style="{StaticResource RowTitle}"/>
+                                <TextBlock Text="Your saved Bluetooth devices are asked to connect again. They must be switched on and nearby." Style="{StaticResource Caption}"/></StackPanel>
+                        </CheckBox>
+                    </Border>
+                    <Border Style="{StaticResource Row}">
+                        <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding ResumePlaybackOnLaunch}">
+                            <StackPanel><TextBlock Text="Start playing when AudioFlow opens" Style="{StaticResource RowTitle}"/>
+                                <TextBlock Text="If you were playing when you closed it, the sound continues where you left off." Style="{StaticResource Caption}"/></StackPanel>
+                        </CheckBox>
+                    </Border>
+                    <Border Style="{StaticResource Row}" BorderThickness="0">
+                        <StackPanel>
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding DefaultVolumePercent, StringFormat={}{0:0}%}" Style="{StaticResource Secondary}"/>
+                                <TextBlock Text="Volume for newly added devices" Style="{StaticResource RowTitle}"/>
+                            </DockPanel>
+                            <Slider Minimum="0" Maximum="100" Value="{Binding DefaultVolumePercent}" Margin="0,8,0,0" IsSnapToTickEnabled="True" TickFrequency="5"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Audio -->
+        <Grid Margin="0,0,0,18">
+            <Border Style="{StaticResource ShadowLayer}"/>
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Audio" Style="{StaticResource SectionTitle}" Margin="0,0,0,6"/>
+                    <Border Style="{StaticResource Row}">
+                        <StackPanel>
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding BaseLatencyMs, StringFormat={}{0:0} ms}" Style="{StaticResource Secondary}"/>
+                                <TextBlock Text="Safety buffer" Style="{StaticResource RowTitle}"/>
+                            </DockPanel>
+                            <TextBlock Text="How far behind the source the outputs run. Raise it if Bluetooth devices stutter." Style="{StaticResource Caption}"/>
+                            <Slider Minimum="30" Maximum="500" Value="{Binding BaseLatencyMs}" Margin="0,8,0,0" TickFrequency="10" IsSnapToTickEnabled="True"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Row}">
+                        <StackPanel>
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding DeviceBufferMs, StringFormat={}{0:0} ms}" Style="{StaticResource Secondary}"/>
+                                <TextBlock Text="Device buffer" Style="{StaticResource RowTitle}"/>
+                            </DockPanel>
+                            <TextBlock Text="Windows audio buffer per output. Applies the next time a device starts." Style="{StaticResource Caption}"/>
+                            <Slider Minimum="10" Maximum="200" Value="{Binding DeviceBufferMs}" Margin="0,8,0,0" TickFrequency="10" IsSnapToTickEnabled="True"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Row}">
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Style="{StaticResource SoftButton}" Content="Sound settings" Command="{Binding OpenSoundSettingsCommand}"/>
+                            <StackPanel Margin="0,0,16,0">
+                                <TextBlock Text="Sample rates" Style="{StaticResource RowTitle}"/>
+                                <TextBlock Style="{StaticResource Caption}" TextWrapping="Wrap"
+                                           Text="Each device plays at its own Windows format; AudioFlow converts sample rate and channels automatically. To change a device's format use Windows Sound settings → device → Output settings."/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Row}" BorderThickness="0">
+                        <StackPanel>
+                            <TextBlock Text="Synchronisation" Style="{StaticResource RowTitle}"/>
+                            <TextBlock Style="{StaticResource Caption}" TextWrapping="Wrap"
+                                       Text="Clock-drift correction is always on (adaptive resampling, ±0.5 % max). Per-device delays are on the Audio routing page under Advanced."/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Reset -->
+        <Grid>
+            <Border Style="{StaticResource ShadowLayer}"/>
+            <Border Style="{StaticResource Card}">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource DangerButton}" Content="Reset everything" Command="{Binding ResetConfigCommand}" VerticalAlignment="Center"/>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Start over" Style="{StaticResource RowTitle}"/>
+                        <TextBlock Text="Removes your device group, scenes and settings. Windows sound settings are not touched." Style="{StaticResource Caption}"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </StackPanel>
+</UserControl>

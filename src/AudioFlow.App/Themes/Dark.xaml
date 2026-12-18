@@ -1,0 +1,76 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- AudioFlow dark palette: deep navy night sky, the same blue brand gradient -->
+    <Color x:Key="CaptionColor">#0B1129</Color>
+    <SolidColorBrush x:Key="AppBackground" Color="#0B1129"/>
+    <SolidColorBrush x:Key="WelcomeArt" Color="Transparent"/>
+    <SolidColorBrush x:Key="WelcomeWaves" Color="White"/>
+    <LinearGradientBrush x:Key="BackdropGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#0B1129" Offset="0"/>
+        <GradientStop Color="#0D1433" Offset="0.55"/>
+        <GradientStop Color="#111A42" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="WaveBack" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#301C3A8C" Offset="0"/>
+        <GradientStop Color="#50213F9E" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="WaveFront" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#201F55D6" Offset="0"/>
+        <GradientStop Color="#702F5BFF" Offset="1"/>
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="NavBackground" Color="#660F1636"/>
+    <SolidColorBrush x:Key="CardBackground" Color="#F2141B3D"/>
+    <SolidColorBrush x:Key="CardBackgroundHover" Color="#FF18204A"/>
+    <SolidColorBrush x:Key="CardBorder" Color="#24305C"/>
+    <SolidColorBrush x:Key="SubtleFill" Color="#1C2550"/>
+    <SolidColorBrush x:Key="Divider" Color="#232D58"/>
+    <SolidColorBrush x:Key="TextPrimary" Color="#EEF2FF"/>
+    <SolidColorBrush x:Key="TextSecondary" Color="#A8B3D9"/>
+    <SolidColorBrush x:Key="TextTertiary" Color="#6E7AA6"/>
+    <SolidColorBrush x:Key="Accent" Color="#4C8DFF"/>
+    <SolidColorBrush x:Key="AccentHover" Color="#6AA2FF"/>
+    <SolidColorBrush x:Key="AccentSoft" Color="#1C2C62"/>
+    <SolidColorBrush x:Key="AccentText" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="Violet" Color="#9B85FF"/>
+    <SolidColorBrush x:Key="Good" Color="#34D37A"/>
+    <SolidColorBrush x:Key="GoodSoft" Color="#12352A"/>
+    <SolidColorBrush x:Key="Warn" Color="#FBBF24"/>
+    <SolidColorBrush x:Key="WarnSoft" Color="#3A2E12"/>
+    <SolidColorBrush x:Key="Bad" Color="#F87171"/>
+    <SolidColorBrush x:Key="BadSoft" Color="#3B1C24"/>
+    <SolidColorBrush x:Key="Idle" Color="#5F6A94"/>
+    <SolidColorBrush x:Key="MeterTrack" Color="#222C58"/>
+    <SolidColorBrush x:Key="Overlay" Color="#99050816"/>
+    <LinearGradientBrush x:Key="BrandGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#3FA4FF" Offset="0"/>
+        <GradientStop Color="#1F6BFF" Offset="0.55"/>
+        <GradientStop Color="#3A4BF0" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="BrandGradientHover" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#5CB4FF" Offset="0"/>
+        <GradientStop Color="#3A80FF" Offset="0.55"/>
+        <GradientStop Color="#4A5BFA" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="HeroGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#3FA4FF" Offset="0"/>
+        <GradientStop Color="#1F6BFF" Offset="0.55"/>
+        <GradientStop Color="#3A4BF0" Offset="1"/>
+    </LinearGradientBrush>
+    <RadialGradientBrush x:Key="OrbHaloOuter">
+        <GradientStop Color="#002F5BFF" Offset="0.6"/>
+        <GradientStop Color="#402F5BFF" Offset="0.85"/>
+        <GradientStop Color="#002F5BFF" Offset="1"/>
+    </RadialGradientBrush>
+    <RadialGradientBrush x:Key="OrbHaloInner">
+        <GradientStop Color="#3322347A" Offset="0.7"/>
+        <GradientStop Color="#665B4BD6" Offset="0.92"/>
+        <GradientStop Color="#005B4BD6" Offset="1"/>
+    </RadialGradientBrush>
+    <LinearGradientBrush x:Key="MeterFill" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#3FA4FF" Offset="0"/>
+        <GradientStop Color="#9B85FF" Offset="1"/>
+    </LinearGradientBrush>
+    <Color x:Key="ShadowColor">#000000</Color>
+    <Color x:Key="GlowColor">#2F6BFF</Color>
+    <SolidColorBrush x:Key="DiagramLine" Color="#33407A"/>
+</ResourceDictionary>

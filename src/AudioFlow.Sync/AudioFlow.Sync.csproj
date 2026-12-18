@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Phone ↔ PC pairing and the TLS WebSocket session (protocol/PAIRING.md). No Windows APIs, no packages. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>AudioFlow.Sync</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AudioFlow.Protocol\AudioFlow.Protocol.csproj" />
+  </ItemGroup>
+</Project>

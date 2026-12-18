@@ -1,0 +1,431 @@
+<UserControl x:Class="AudioFlow.App.Views.HomeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:AudioFlow.App.Controls">
+    <StackPanel>
+        <!-- ───── Welcome band ───── -->
+        <Grid Margin="0,0,0,20">
+            <Border Style="{StaticResource ShadowLayer}"/>
+            <Border Style="{StaticResource Card}" Padding="0" ClipToBounds="True">
+                <Grid>
+                    <!-- light theme: banner art from the asset pack; dark theme: drawn waves -->
+                    <Border Background="{DynamicResource WelcomeArt}" CornerRadius="18" IsHitTestVisible="False"/>
+                    <Viewbox Stretch="Fill" HorizontalAlignment="Right" Width="620" IsHitTestVisible="False"
+                             OpacityMask="{DynamicResource WelcomeWaves}">
+                        <Canvas Width="620" Height="150">
+                            <Path Fill="{DynamicResource WaveBack}" Data="M120,150 C220,70 300,120 400,70 C480,30 560,60 620,20 L620,150 Z"/>
+                            <Path Fill="{DynamicResource WaveFront}" Data="M220,150 C300,100 380,140 470,96 C540,62 590,88 620,70 L620,150 Z"/>
+                        </Canvas>
+                    </Viewbox>
+                    <Grid Margin="30,26,30,26">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{Binding Greeting}" Style="{StaticResource PageTitle}" FontSize="28"/>
+                            <TextBlock Text="{Binding GreetingSub}" Style="{StaticResource Secondary}" FontSize="14" Margin="0,4,0,0"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                                <Ellipse Style="{StaticResource StatusDot}" Tag="{Binding StatusLevel}" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="{Binding StatusText}" Style="{StaticResource Body}" FontWeight="SemiBold" TextWrapping="NoWrap"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,18,0,0">
+                            <Button Style="{StaticResource SoftButton}" Command="{Binding OpenAddPanelCommand}" Padding="18,11" Margin="0,0,10,0" BorderBrush="{DynamicResource CardBorder}"
+                                    AutomationProperties.Name="Add audio device" Background="{DynamicResource CardBackground}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE710;" FontFamily="{StaticResource IconFont}" FontSize="12" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <TextBlock Text="Add device" FontSize="13.5"/>
+                                </StackPanel>
+                            </Button>
+                            <Button Style="{StaticResource PrimaryButton}" Command="{Binding TogglePlaybackCommand}" Padding="24,12"
+                                    AutomationProperties.Name="Start or stop playback">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock FontFamily="{StaticResource IconFont}" FontSize="14" VerticalAlignment="Center" Margin="0,0,10,0">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Text" Value="&#xE768;"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsPlaying}" Value="True"><Setter Property="Text" Value="&#xE71A;"/></DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                    <TextBlock VerticalAlignment="Center">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Text" Value="Play on all devices"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsPlaying}" Value="True"><Setter Property="Text" Value="Stop"/></DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- How it works: three picture steps, shown until the sound is playing. Each step is also a button. -->
+        <Grid Visibility="{Binding IsPlaying, Converter={StaticResource InverseBoolToVis}}" Margin="0,0,0,18">
+            <Grid.Resources>
+                <Style x:Key="StepButton" TargetType="Button">
+                    <Setter Property="Cursor" Value="Hand"/>
+                    <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+                    <Setter Property="RenderTransform"><Setter.Value><ScaleTransform ScaleX="1" ScaleY="1"/></Setter.Value></Setter>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="b" Background="{DynamicResource CardBackground}" BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
+                                        CornerRadius="16" Padding="16,14">
+                                    <ContentPresenter/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="{DynamicResource Accent}"/></Trigger>
+                                    <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="{DynamicResource Accent}"/></Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                    <Style.Triggers>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter Property="RenderTransform"><Setter.Value><ScaleTransform ScaleX="0.97" ScaleY="0.97"/></Setter.Value></Setter>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+                <Style x:Key="StepNumber" TargetType="Border">
+                    <Setter Property="Width" Value="44"/>
+                    <Setter Property="Height" Value="44"/>
+                    <Setter Property="CornerRadius" Value="22"/>
+                    <Setter Property="Background" Value="{DynamicResource AccentSoft}"/>
+                    <Setter Property="Margin" Value="0,0,14,0"/>
+                </Style>
+            </Grid.Resources>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="28"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="28"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Style="{StaticResource StepButton}" Command="{Binding OpenAddPanelCommand}" AutomationProperties.Name="Step 1: add your speakers and headphones"
+                    ToolTip="Opens the list of speakers and headphones this PC can play to">
+                <StackPanel Orientation="Horizontal">
+                    <Border Style="{StaticResource StepNumber}">
+                        <TextBlock Text="&#xE710;" FontFamily="{StaticResource IconFont}" FontSize="18" Foreground="{DynamicResource Accent}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="1 · Add devices" FontWeight="SemiBold" FontSize="14" Foreground="{DynamicResource TextPrimary}"/>
+                        <TextBlock Text="Speakers and headphones" Style="{StaticResource Caption}" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+            </Button>
+            <TextBlock Grid.Column="1" Text="&#xE76C;" FontFamily="{StaticResource IconFont}" FontSize="14" Foreground="{DynamicResource TextSecondary}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+            <Button Grid.Column="2" Style="{StaticResource StepButton}" Command="{Binding TogglePlaybackCommand}" AutomationProperties.Name="Step 2: press Play"
+                    ToolTip="Sends this PC's sound to every device in your group">
+                <StackPanel Orientation="Horizontal">
+                    <Border Style="{StaticResource StepNumber}" Background="{DynamicResource Accent}">
+                        <TextBlock Text="&#xE768;" FontFamily="{StaticResource IconFont}" FontSize="18" Foreground="{DynamicResource AccentText}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="2 · Press Play" FontWeight="SemiBold" FontSize="14" Foreground="{DynamicResource TextPrimary}"/>
+                        <TextBlock Text="Sound plays on all of them" Style="{StaticResource Caption}" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+            </Button>
+            <TextBlock Grid.Column="3" Text="&#xE76C;" FontFamily="{StaticResource IconFont}" FontSize="14" Foreground="{DynamicResource TextSecondary}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+            <Button Grid.Column="4" Style="{StaticResource StepButton}" Command="{Binding NavigateCommand}" CommandParameter="Devices" AutomationProperties.Name="Step 3: set each volume"
+                    ToolTip="Opens All Devices, where every device has its own volume">
+                <StackPanel Orientation="Horizontal">
+                    <Border Style="{StaticResource StepNumber}">
+                        <TextBlock Text="&#xE767;" FontFamily="{StaticResource IconFont}" FontSize="18" Foreground="{DynamicResource Accent}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="3 · Set each volume" FontWeight="SemiBold" FontSize="14" Foreground="{DynamicResource TextPrimary}"/>
+                        <TextBlock Text="Louder or quieter per device" Style="{StaticResource Caption}" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+            </Button>
+        </Grid>
+
+        <!-- Saved devices that aren't connected: one obvious fix -->
+        <Border Visibility="{Binding ShowReconnectStrip, Converter={StaticResource BoolToVis}}" Background="{DynamicResource CardBackground}" BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
+                CornerRadius="16" Padding="14,12,16,12" Margin="0,0,0,18">
+            <DockPanel>
+                <Grid DockPanel.Dock="Right" VerticalAlignment="Center">
+                    <Button Style="{StaticResource PrimaryButton}" Padding="18,9" Command="{Binding ReconnectAllCommand}" Content="Reconnect all" AutomationProperties.Name="Reconnect all"
+                            Visibility="{Binding ShowReconnectButton, Converter={StaticResource BoolToVis}}"/>
+                    <Border Visibility="{Binding IsReconnecting, Converter={StaticResource BoolToVis}}" Background="{DynamicResource AccentSoft}" c:Pill.Round="True" Padding="16,9"
+                            AutomationProperties.Name="Reconnecting">
+                        <StackPanel Orientation="Horizontal">
+                            <c:Spinner Stroke="{DynamicResource Accent}" Width="15" Height="15" Margin="0,0,9,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Reconnecting…" FontWeight="SemiBold" FontSize="14" Foreground="{DynamicResource Accent}" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+                <Border Style="{StaticResource IconTile}" Margin="0,0,14,0" VerticalAlignment="Center">
+                    <Grid>
+                        <TextBlock Text="&#xE702;" FontFamily="{StaticResource IconFont}" FontSize="16" Foreground="{DynamicResource Accent}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                   Visibility="{Binding ShowReconnectPrompt, Converter={StaticResource BoolToVis}}"/>
+                        <TextBlock FontFamily="{StaticResource IconFont}" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                   Visibility="{Binding HasReconnectResult, Converter={StaticResource BoolToVis}}">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Text" Value="&#xE73E;"/>
+                                    <Setter Property="Foreground" Value="{DynamicResource Good}"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ReconnectResultLevel}" Value="Bad">
+                                            <Setter Property="Text" Value="&#xE711;"/>
+                                            <Setter Property="Foreground" Value="{DynamicResource Bad}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <c:Spinner Stroke="{DynamicResource Accent}" Width="20" Height="20" Thickness="2.5" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                   Visibility="{Binding IsReconnecting, Converter={StaticResource BoolToVis}}"/>
+                    </Grid>
+                </Border>
+                <StackPanel VerticalAlignment="Center" Visibility="{Binding ShowReconnectPrompt, Converter={StaticResource BoolToVis}}">
+                    <TextBlock Text="{Binding NotConnectedText}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                    <TextBlock Text="Switch them on, then press Reconnect all." Style="{StaticResource Caption}"/>
+                </StackPanel>
+                <StackPanel VerticalAlignment="Center" Visibility="{Binding HasReconnectResult, Converter={StaticResource BoolToVis}}">
+                    <TextBlock Text="{Binding ReconnectResult}" Style="{StaticResource ResultText}" FontSize="13.5" Tag="{Binding ReconnectResultLevel}"/>
+                    <TextBlock Text="Each device's card shows its own result." Style="{StaticResource Caption}"/>
+                </StackPanel>
+                <StackPanel VerticalAlignment="Center" Visibility="{Binding IsReconnecting, Converter={StaticResource BoolToVis}}">
+                    <TextBlock Text="Reconnecting your devices…" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                    <TextBlock Text="{Binding ReconnectingText}" Style="{StaticResource Caption}"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- ───── All devices strip ───── -->
+        <DockPanel Margin="0,0,0,12">
+            <Button DockPanel.Dock="Right" Style="{StaticResource LinkButton}" Command="{Binding NavigateCommand}" CommandParameter="Devices" Content="See all →" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding DevicesHeader}" Style="{StaticResource SectionTitle}" VerticalAlignment="Center"/>
+        </DockPanel>
+        <ItemsControl ItemsSource="{Binding Outputs}" Margin="0,0,0,22">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate><c:FillGridPanel MinItemWidth="176" Gap="14"/></ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Grid>
+                        <Border Style="{StaticResource ShadowLayer}"/>
+                        <Button Style="{StaticResource StarButton}" Command="{Binding ToggleStarCommand}" ToolTip="{Binding StarTip}" Panel.ZIndex="2"
+                                HorizontalAlignment="Left" VerticalAlignment="Top" Margin="6,6,0,0" Width="30" Height="30"
+                                AutomationProperties.Name="{Binding Name, StringFormat=Keep {0} in my list}"/>
+                        <Border x:Name="tile" Style="{StaticResource Card}" Padding="14,12,14,14">
+                            <StackPanel>
+                                <Button Command="{Binding DataContext.OpenDeviceCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}"
+                                        Cursor="Hand" AutomationProperties.Name="{Binding Name, StringFormat=Open {0}}" ToolTip="Open device details">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <StackPanel Background="Transparent">
+                                                <Grid Height="112">
+                                                    <Border Width="108" Height="108" CornerRadius="18" Background="{DynamicResource SubtleFill}">
+                                                    <Border CornerRadius="18">
+                                                        <Border.Background><ImageBrush ImageSource="{Binding Art}" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/></Border.Background>
+                                                    </Border>
+                                                </Border>
+                                                    <Ellipse Style="{StaticResource StatusDot}" Tag="{Binding StatusLevel}" Width="10" Height="10"
+                                                             HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,2,4,0"
+                                                             Visibility="{Binding IsBusy, Converter={StaticResource InverseBoolToVis}}"/>
+                                                    <c:Spinner Stroke="{DynamicResource Accent}" Width="14" Height="14" Thickness="2"
+                                                               HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,0,2,0"
+                                                               Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}"/>
+                                                </Grid>
+                                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="13.5" Foreground="{DynamicResource TextPrimary}"
+                                                           TextAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,8,0,0"/>
+                                                <TextBlock Style="{StaticResource Caption}" HorizontalAlignment="Center" Margin="0,1,0,0">
+                                                    <Run Text="{Binding CategoryLabel, Mode=OneWay}"/><Run Text=" · PC"/>
+                                                </TextBlock>
+                                            </StackPanel>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
+                                <Grid Margin="0,6,0,0" Height="18">
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Visibility="{Binding HasBattery, Converter={StaticResource BoolToVis}}">
+                                        <TextBlock Text="&#xE83F;" FontFamily="{StaticResource IconFont}" FontSize="12" Foreground="{DynamicResource Good}" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                        <TextBlock Text="{Binding BatteryText}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource Good}"/>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding StatusText}" HorizontalAlignment="Center">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource Caption}">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding HasBattery}" Value="True"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
+                                                    <DataTrigger Binding="{Binding HasResult}" Value="True"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                    <Border Visibility="{Binding HasResult, Converter={StaticResource BoolToVis}}" HorizontalAlignment="Center" Padding="8,0" CornerRadius="9">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Setter Property="Background" Value="{DynamicResource GoodSoft}"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding ResultLevel}" Value="Bad"><Setter Property="Background" Value="{DynamicResource BadSoft}"/></DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                        <TextBlock Text="{Binding ResultText}" Style="{StaticResource ResultText}" Tag="{Binding ResultLevel}" FontSize="11.5"
+                                                   TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" ToolTip="{Binding ResultText}"/>
+                                    </Border>
+                                </Grid>
+                                <DockPanel Margin="0,6,0,0">
+                                    <TextBlock DockPanel.Dock="Left" Text="&#xE767;" FontFamily="{StaticResource IconFont}" FontSize="12" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+                                    <Grid DockPanel.Dock="Right" Width="30">
+                                        <TextBlock Text="{Binding VolumeText}" Style="{StaticResource Caption}" TextAlignment="Right" VerticalAlignment="Center" Visibility="{Binding IsNotSource, Converter={StaticResource BoolToVis}}"/>
+                                        <TextBlock Text="{Binding DataContext.MasterVolumeText, RelativeSource={RelativeSource AncestorType=UserControl}}" Style="{StaticResource Caption}" TextAlignment="Right" VerticalAlignment="Center" Visibility="{Binding IsSource, Converter={StaticResource BoolToVis}}"/>
+                                    </Grid>
+                                    <Grid Margin="6,0,4,0" VerticalAlignment="Center">
+                                        <Slider Minimum="0" Maximum="100" Value="{Binding Volume}" IsMoveToPointEnabled="True"
+                                                Visibility="{Binding IsNotSource, Converter={StaticResource BoolToVis}}" AutomationProperties.Name="{Binding Name, StringFormat={}{0} volume}"/>
+                                        <Slider Minimum="0" Maximum="100" Value="{Binding DataContext.MasterVolume, RelativeSource={RelativeSource AncestorType=UserControl}}" IsMoveToPointEnabled="True"
+                                                Visibility="{Binding IsSource, Converter={StaticResource BoolToVis}}" ToolTip="Same as Master and your keyboard volume keys"
+                                                AutomationProperties.Name="{Binding Name, StringFormat={}{0} volume (Master)}"/>
+                                    </Grid>
+                                </DockPanel>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                    <DataTemplate.Triggers>
+                        <DataTrigger Binding="{Binding Enabled}" Value="False"><Setter TargetName="tile" Property="Opacity" Value="0.55"/></DataTrigger>
+                    </DataTemplate.Triggers>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <!-- empty state -->
+        <Grid Visibility="{Binding HasOutputs, Converter={StaticResource InverseBoolToVis}}" Margin="0,0,0,20">
+            <Border Style="{StaticResource Card}" Padding="28" BorderThickness="1.5">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}" Command="{Binding OpenAddPanelCommand}" VerticalAlignment="Center" Content="+  Add audio device"/>
+                    <Image Source="{StaticResource Art.OverEarHeadphones}" Width="72" Height="72" Margin="0,0,18,0"/>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Add your first devices" Style="{StaticResource SectionTitle}"/>
+                        <TextBlock Text="Pick the speakers and headphones you want your sound on. You can add as many as your PC supports." Style="{StaticResource Secondary}" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+        </Grid>
+
+        <!-- ───── Now playing + quick scenes ───── -->
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.35*"/>
+                <ColumnDefinition Width="18"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Grid DataContext="{Binding Media}">
+                <Border Style="{StaticResource ShadowLayer}"/>
+                <Border Style="{StaticResource Card}" Padding="22,18">
+                    <StackPanel>
+                        <DockPanel Margin="0,0,0,12">
+                            <Button DockPanel.Dock="Right" Style="{StaticResource LinkButton}" Content="Media Center →"
+                                    Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="Media"/>
+                            <TextBlock Text="Now Playing" Style="{StaticResource SectionTitle}"/>
+                        </DockPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Width="76" Height="76" CornerRadius="14" Background="{DynamicResource BrandGradient}" ClipToBounds="True">
+                                <Grid>
+                                    <TextBlock Text="&#xE8D6;" FontFamily="{StaticResource IconFont}" FontSize="30" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    <Border CornerRadius="14" Visibility="{Binding HasArtwork, Converter={StaticResource BoolToVis}}">
+                                        <Border.Background><ImageBrush ImageSource="{Binding Artwork}" Stretch="UniformToFill"/></Border.Background>
+                                    </Border>
+                                </Grid>
+                            </Border>
+                            <StackPanel Grid.Column="1" Margin="16,2,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Title}" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" TextTrimming="CharacterEllipsis"/>
+                                <TextBlock Style="{StaticResource Secondary}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" Margin="0,2,0,0">
+                                    <Run Text="{Binding Artist, Mode=OneWay}"/>
+                                </TextBlock>
+                                <TextBlock Style="{StaticResource Caption}" Margin="0,2,0,0" Visibility="{Binding HasSession, Converter={StaticResource BoolToVis}}">
+                                    <Run Text="{Binding AppName, Mode=OneWay}"/><Run Text=" · "/><Run Text="{Binding StateText, Mode=OneWay}"/>
+                                </TextBlock>
+                                <TextBlock Text="{Binding EmptyText}" Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,2,0,0"
+                                           Visibility="{Binding HasSession, Converter={StaticResource InverseBoolToVis}}"/>
+                            </StackPanel>
+                        </Grid>
+                        <Grid Margin="0,14,0,0" Visibility="{Binding HasTimeline, Converter={StaticResource BoolToVis}}">
+                            <ProgressBar Style="{StaticResource TrackProgress}" Value="{Binding Progress, Mode=OneWay}"/>
+                        </Grid>
+                        <DockPanel Margin="0,4,0,0" Visibility="{Binding HasTimeline, Converter={StaticResource BoolToVis}}">
+                            <TextBlock DockPanel.Dock="Right" Text="{Binding DurationText}" Style="{StaticResource Caption}"/>
+                            <TextBlock Text="{Binding PositionText}" Style="{StaticResource Caption}"/>
+                        </DockPanel>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
+                            <Button Style="{StaticResource TransportButton}" Content="&#xE892;" Command="{Binding PreviousCommand}" AutomationProperties.Name="Previous track" ToolTip="Previous"/>
+                            <Button Command="{Binding PlayPauseCommand}" Margin="16,0" AutomationProperties.Name="Play or pause">
+                                <Button.Style>
+                                    <Style TargetType="Button" BasedOn="{StaticResource PlayButton}">
+                                        <Setter Property="Content" Value="&#xE768;"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsMediaPlaying}" Value="True"><Setter Property="Content" Value="&#xE769;"/></DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
+                            <Button Style="{StaticResource TransportButton}" Content="&#xE893;" Command="{Binding NextCommand}" AutomationProperties.Name="Next track" ToolTip="Next"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Grid Grid.Column="2" DataContext="{Binding SceneList}">
+                <Border Style="{StaticResource ShadowLayer}"/>
+                <Border Style="{StaticResource Card}" Padding="20,18">
+                    <StackPanel>
+                        <DockPanel Margin="0,0,0,12">
+                            <Button DockPanel.Dock="Right" Style="{StaticResource LinkButton}" Content="All scenes →"
+                                    Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="Scenes"/>
+                            <TextBlock Text="Quick Scenes" Style="{StaticResource SectionTitle}"/>
+                        </DockPanel>
+                        <ItemsControl ItemsSource="{Binding Scenes}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate><UniformGrid Columns="2"/></ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button x:Name="b" Command="{Binding ApplyCommand}" Margin="0,0,8,8" Cursor="Hand" ToolTip="{Binding Summary}"
+                                            AutomationProperties.Name="{Binding Name, StringFormat={}{0} scene}">
+                                        <Button.Template>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border x:Name="bd" CornerRadius="12" Padding="12,9" Background="{DynamicResource SubtleFill}" BorderThickness="1.5" BorderBrush="Transparent">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock Text="{Binding Glyph}" FontFamily="{StaticResource IconFont}" FontSize="14" Foreground="{DynamicResource Accent}" VerticalAlignment="Center"/>
+                                                        <TextBlock Text="{Binding Name}" Margin="10,0,0,0" FontSize="13" Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center"/>
+                                                    </StackPanel>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bd" Property="Background" Value="{DynamicResource AccentSoft}"/></Trigger>
+                                                    <DataTrigger Binding="{Binding IsActive}" Value="True">
+                                                        <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource Accent}"/>
+                                                        <Setter TargetName="bd" Property="Background" Value="{DynamicResource AccentSoft}"/>
+                                                    </DataTrigger>
+                                                    <Trigger Property="IsEnabled" Value="False"><Setter TargetName="bd" Property="Opacity" Value="0.5"/></Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Button.Template>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Grid>
+    </StackPanel>
+</UserControl>

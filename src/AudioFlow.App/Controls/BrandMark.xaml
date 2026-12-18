@@ -1,0 +1,26 @@
+<UserControl x:Class="AudioFlow.App.Controls.BrandMark"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             IsHitTestVisible="False">
+    <!-- AudioFlow mark: rounded gradient tile with five sound bars. Vector, so it is sharp at any size. -->
+    <Viewbox>
+        <Grid Width="64" Height="64">
+            <Border CornerRadius="18" Background="{DynamicResource BrandGradient}"/>
+            <Border CornerRadius="18">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#33FFFFFF" Offset="0"/>
+                        <GradientStop Color="#00FFFFFF" Offset="0.5"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+            </Border>
+            <Canvas Width="64" Height="64">
+                <Rectangle Canvas.Left="14" Canvas.Top="27" Width="5" Height="10" RadiusX="2.5" RadiusY="2.5" Fill="White"/>
+                <Rectangle Canvas.Left="22" Canvas.Top="20" Width="5" Height="24" RadiusX="2.5" RadiusY="2.5" Fill="White"/>
+                <Rectangle Canvas.Left="30" Canvas.Top="13" Width="5" Height="38" RadiusX="2.5" RadiusY="2.5" Fill="White"/>
+                <Rectangle Canvas.Left="38" Canvas.Top="20" Width="5" Height="24" RadiusX="2.5" RadiusY="2.5" Fill="White"/>
+                <Rectangle Canvas.Left="46" Canvas.Top="27" Width="5" Height="10" RadiusX="2.5" RadiusY="2.5" Fill="White"/>
+            </Canvas>
+        </Grid>
+    </Viewbox>
+</UserControl>

@@ -1,0 +1,1112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://audioflow.local/protocol/v1.schema.json",
+  "title": "AudioFlow protocol v1 message",
+  "description": "Mirrors protocol/PROTOCOL.md. Not expressible here and enforced by the C#/Kotlin parsers: the 262 144-byte limit, UTF-16 string lengths, unpaired surrogates, integers written as 1.0 or 1e0 (JSON Schema treats them as integers), version negotiation.",
+  "type": "object",
+  "required": [
+    "protocol",
+    "v",
+    "type",
+    "id",
+    "ts",
+    "from",
+    "body"
+  ],
+  "properties": {
+    "protocol": {
+      "const": "audioflow"
+    },
+    "v": {
+      "const": 1
+    },
+    "type": {
+      "enum": [
+        "hello",
+        "inventory",
+        "command",
+        "ack",
+        "event",
+        "heartbeat",
+        "error"
+      ]
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:{}/-]{1,160}$"
+    },
+    "ts": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9223372036854775807
+    },
+    "from": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:{}/-]{1,160}$"
+    },
+    "body": {
+      "type": "object"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "hello"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "body": {
+            "$ref": "#/$defs/hello_body"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "inventory"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "body": {
+            "$ref": "#/$defs/inventory_body"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "command"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "body": {
+            "$ref": "#/$defs/command_body"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "ack"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "body": {
+            "$ref": "#/$defs/ack_body"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "event"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "body": {
+            "$ref": "#/$defs/event_body"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "heartbeat"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "body": {
+            "$ref": "#/$defs/heartbeat_body"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "error"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "body": {
+            "$ref": "#/$defs/error_body"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "device": {
+      "type": "object",
+      "required": [
+        "device_id",
+        "owner_id",
+        "platform",
+        "display_name",
+        "device_category",
+        "connection_type",
+        "connection_status",
+        "capabilities",
+        "last_updated",
+        "compatibility_status"
+      ],
+      "properties": {
+        "device_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._:{}/-]{1,160}$"
+        },
+        "owner_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._:{}/-]{1,160}$"
+        },
+        "platform": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Known values: windows, android, other. Unknown values are read as 'other'."
+        },
+        "display_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "manufacturer": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "device_category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Known values: over_ear_headphones, on_ear_headphones, tws_earbuds, bluetooth_speaker, smart_speaker, soundbar, wired_headphones, usb_headset, usb_speaker, hdmi_audio, built_in_speaker, other. Unknown values are read as 'other'."
+        },
+        "connection_type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Known values: bluetooth, usb, wired, hdmi, built_in, network, other. Unknown values are read as 'other'."
+        },
+        "connection_status": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Known values: connected, connecting, disconnected, unavailable, unknown. Unknown values are read as 'unknown'."
+        },
+        "battery_level": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "volume": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "muted": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Known values: volume_control, mute_control, battery_status, connection_control, media_control, audio_capture, audio_output, cross_device_routing, synchronized_rendering. Unknown values are dropped."
+        },
+        "last_updated": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "compatibility_status": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Known values: supported, limited, unsupported, unknown. Unknown values are read as 'unknown'."
+        },
+        "compatibility_note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 0,
+          "maxLength": 512
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "battery_level": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            },
+            "required": [
+              "battery_level"
+            ]
+          },
+          "then": {
+            "properties": {
+              "capabilities": {
+                "contains": {
+                  "const": "battery_status"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "volume": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            },
+            "required": [
+              "volume"
+            ]
+          },
+          "then": {
+            "properties": {
+              "capabilities": {
+                "contains": {
+                  "const": "volume_control"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "muted": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            },
+            "required": [
+              "muted"
+            ]
+          },
+          "then": {
+            "properties": {
+              "capabilities": {
+                "contains": {
+                  "const": "mute_control"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "media_session": {
+      "type": "object",
+      "required": [
+        "session_id",
+        "app_name",
+        "title",
+        "artist",
+        "album",
+        "state",
+        "can_play",
+        "can_pause",
+        "can_next",
+        "can_previous",
+        "can_seek"
+      ],
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._:{}/-]{1,160}$"
+        },
+        "app_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 512
+        },
+        "artist": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 512
+        },
+        "album": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 512
+        },
+        "state": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Known values: playing, paused, stopped, changing, unknown. Unknown values are read as 'unknown'."
+        },
+        "position_ms": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "duration_ms": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "can_play": {
+          "type": "boolean"
+        },
+        "can_pause": {
+          "type": "boolean"
+        },
+        "can_next": {
+          "type": "boolean"
+        },
+        "can_previous": {
+          "type": "boolean"
+        },
+        "can_seek": {
+          "type": "boolean"
+        }
+      }
+    },
+    "stream": {
+      "type": "object",
+      "required": [
+        "stream_id",
+        "device_id",
+        "state",
+        "delivered_frames",
+        "underruns",
+        "audible"
+      ],
+      "properties": {
+        "stream_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._:{}/-]{1,160}$"
+        },
+        "device_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._:{}/-]{1,160}$"
+        },
+        "state": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Known values: starting, streaming, stalled, stopped, failed, unknown. Unknown values are read as 'unknown'."
+        },
+        "delivered_frames": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "underruns": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "latency_ms": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "audible": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Known values: unverified, confirmed_by_user, reported_silent. Unknown values are read as 'unverified'."
+        }
+      }
+    },
+    "hello_body": {
+      "type": "object",
+      "required": [
+        "node_name",
+        "platform",
+        "app_version",
+        "protocol_versions",
+        "features"
+      ],
+      "properties": {
+        "node_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "platform": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Known values: windows, android, other. Unknown values are read as 'other'."
+        },
+        "app_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "protocol_versions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9223372036854775807
+          }
+        },
+        "features": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Known values: media_control, remote_volume, network_audio_send, network_audio_receive, synchronized_rendering. Unknown values are dropped."
+        }
+      }
+    },
+    "inventory_body": {
+      "type": "object",
+      "required": [
+        "revision",
+        "complete",
+        "devices",
+        "removed"
+      ],
+      "properties": {
+        "revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "devices": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "$ref": "#/$defs/device"
+          }
+        },
+        "removed": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._:{}/-]{1,160}$"
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "complete": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "removed": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    "command_body": {
+      "type": "object",
+      "required": [
+        "command_id",
+        "action",
+        "target",
+        "args"
+      ],
+      "properties": {
+        "command_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._:{}/-]{1,160}$"
+        },
+        "action": {
+          "enum": [
+            "set_volume",
+            "set_mute",
+            "connect",
+            "disconnect",
+            "play_test_tone",
+            "media_play",
+            "media_pause",
+            "media_toggle",
+            "media_next",
+            "media_previous",
+            "media_seek",
+            "refresh_inventory"
+          ]
+        },
+        "target": {
+          "type": "object"
+        },
+        "args": {
+          "type": "object"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "enum": [
+                  "set_volume"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "target": {
+                "type": "object",
+                "required": [
+                  "device_id"
+                ],
+                "properties": {
+                  "device_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9._:{}/-]{1,160}$"
+                  }
+                },
+                "not": {
+                  "required": [
+                    "session_id"
+                  ]
+                }
+              },
+              "args": {
+                "type": "object",
+                "required": [
+                  "level"
+                ],
+                "properties": {
+                  "level": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "enum": [
+                  "set_mute"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "target": {
+                "type": "object",
+                "required": [
+                  "device_id"
+                ],
+                "properties": {
+                  "device_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9._:{}/-]{1,160}$"
+                  }
+                },
+                "not": {
+                  "required": [
+                    "session_id"
+                  ]
+                }
+              },
+              "args": {
+                "type": "object",
+                "required": [
+                  "muted"
+                ],
+                "properties": {
+                  "muted": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "enum": [
+                  "connect",
+                  "disconnect",
+                  "play_test_tone"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "target": {
+                "type": "object",
+                "required": [
+                  "device_id"
+                ],
+                "properties": {
+                  "device_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9._:{}/-]{1,160}$"
+                  }
+                },
+                "not": {
+                  "required": [
+                    "session_id"
+                  ]
+                }
+              },
+              "args": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "enum": [
+                  "media_play",
+                  "media_pause",
+                  "media_toggle",
+                  "media_next",
+                  "media_previous"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "target": {
+                "type": "object",
+                "required": [
+                  "session_id"
+                ],
+                "properties": {
+                  "session_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9._:{}/-]{1,160}$"
+                  }
+                },
+                "not": {
+                  "required": [
+                    "device_id"
+                  ]
+                }
+              },
+              "args": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "enum": [
+                  "media_seek"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "target": {
+                "type": "object",
+                "required": [
+                  "session_id"
+                ],
+                "properties": {
+                  "session_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9._:{}/-]{1,160}$"
+                  }
+                },
+                "not": {
+                  "required": [
+                    "device_id"
+                  ]
+                }
+              },
+              "args": {
+                "type": "object",
+                "required": [
+                  "position_ms"
+                ],
+                "properties": {
+                  "position_ms": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9223372036854775807
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "enum": [
+                  "refresh_inventory"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "target": {
+                "type": "object",
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "device_id"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "session_id"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "args": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ack_body": {
+      "type": "object",
+      "required": [
+        "command_id",
+        "status"
+      ],
+      "properties": {
+        "command_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._:{}/-]{1,160}$"
+        },
+        "status": {
+          "enum": [
+            "accepted",
+            "completed",
+            "rejected",
+            "failed"
+          ]
+        },
+        "reason_code": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "message": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 0,
+          "maxLength": 512
+        },
+        "device": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/device"
+            }
+          ]
+        },
+        "session": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/media_session"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "rejected",
+                  "failed"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reason_code"
+            ],
+            "properties": {
+              "reason_code": {
+                "type": "string"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "reason_code": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "event_body": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "device_changed"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "device"
+            ],
+            "properties": {
+              "device": {
+                "$ref": "#/$defs/device"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "device_removed"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "device_id"
+            ],
+            "properties": {
+              "device_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9._:{}/-]{1,160}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "media_session_changed"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "session"
+            ],
+            "properties": {
+              "session": {
+                "$ref": "#/$defs/media_session"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "media_session_removed"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "session_id"
+            ],
+            "properties": {
+              "session_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9._:{}/-]{1,160}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "stream_state"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "stream"
+            ],
+            "properties": {
+              "stream": {
+                "$ref": "#/$defs/stream"
+              }
+            }
+          }
+        }
+      ],
+      "description": "Unknown kinds are valid and must be ignored by receivers."
+    },
+    "heartbeat_body": {
+      "type": "object",
+      "required": [
+        "seq",
+        "uptime_ms"
+      ],
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "uptime_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        }
+      }
+    },
+    "error_body": {
+      "type": "object",
+      "required": [
+        "code"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "message": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 0,
+          "maxLength": 512
+        },
+        "ref_id": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._:{}/-]{1,160}$"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "protocol": "audioflow",
+  "v": 1,
+  "type": "heartbeat",
+  "id": "has space",
+  "ts": 1766050000000,
+  "from": "pc-7f3a9c2e",
+  "body": {
+    "seq": 42,
+    "uptime_ms": 210000
+  }
+}

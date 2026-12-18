@@ -1,0 +1,348 @@
+{
+  "spec": "protocol/PROTOCOL.md",
+  "oversize_bytes": 262145,
+  "valid": [
+    {
+      "file": "valid/hello.json",
+      "canonical": "valid/hello.canonical.json",
+      "type": "hello"
+    },
+    {
+      "file": "valid/hello_android.json",
+      "canonical": "valid/hello_android.canonical.json",
+      "type": "hello"
+    },
+    {
+      "file": "valid/inventory_windows.json",
+      "canonical": "valid/inventory_windows.canonical.json",
+      "type": "inventory"
+    },
+    {
+      "file": "valid/inventory_android_partial.json",
+      "canonical": "valid/inventory_android_partial.canonical.json",
+      "type": "inventory"
+    },
+    {
+      "file": "valid/command_set_volume.json",
+      "canonical": "valid/command_set_volume.canonical.json",
+      "type": "command"
+    },
+    {
+      "file": "valid/command_set_mute.json",
+      "canonical": "valid/command_set_mute.canonical.json",
+      "type": "command"
+    },
+    {
+      "file": "valid/command_media_seek.json",
+      "canonical": "valid/command_media_seek.canonical.json",
+      "type": "command"
+    },
+    {
+      "file": "valid/command_media_toggle.json",
+      "canonical": "valid/command_media_toggle.canonical.json",
+      "type": "command"
+    },
+    {
+      "file": "valid/command_refresh_inventory.json",
+      "canonical": "valid/command_refresh_inventory.canonical.json",
+      "type": "command"
+    },
+    {
+      "file": "valid/ack_completed_device.json",
+      "canonical": "valid/ack_completed_device.canonical.json",
+      "type": "ack"
+    },
+    {
+      "file": "valid/ack_rejected.json",
+      "canonical": "valid/ack_rejected.canonical.json",
+      "type": "ack"
+    },
+    {
+      "file": "valid/ack_accepted_session.json",
+      "canonical": "valid/ack_accepted_session.canonical.json",
+      "type": "ack"
+    },
+    {
+      "file": "valid/event_device_changed.json",
+      "canonical": "valid/event_device_changed.canonical.json",
+      "type": "event"
+    },
+    {
+      "file": "valid/event_device_removed.json",
+      "canonical": "valid/event_device_removed.canonical.json",
+      "type": "event"
+    },
+    {
+      "file": "valid/event_media_session.json",
+      "canonical": "valid/event_media_session.canonical.json",
+      "type": "event"
+    },
+    {
+      "file": "valid/event_session_removed.json",
+      "canonical": "valid/event_session_removed.canonical.json",
+      "type": "event"
+    },
+    {
+      "file": "valid/event_stream_state.json",
+      "canonical": "valid/event_stream_state.canonical.json",
+      "type": "event"
+    },
+    {
+      "file": "valid/event_unknown_kind.json",
+      "canonical": null,
+      "type": "event"
+    },
+    {
+      "file": "valid/heartbeat.json",
+      "canonical": "valid/heartbeat.canonical.json",
+      "type": "heartbeat"
+    },
+    {
+      "file": "valid/error.json",
+      "canonical": "valid/error.canonical.json",
+      "type": "error"
+    },
+    {
+      "file": "valid/name_64_emoji.json",
+      "canonical": "valid/name_64_emoji.canonical.json",
+      "type": "inventory"
+    },
+    {
+      "file": "valid/command_set_enabled.json",
+      "canonical": "valid/command_set_enabled.canonical.json",
+      "type": "command"
+    },
+    {
+      "file": "valid/command_set_master_volume.json",
+      "canonical": "valid/command_set_master_volume.canonical.json",
+      "type": "command"
+    },
+    {
+      "file": "valid/command_playback_start.json",
+      "canonical": "valid/command_playback_start.canonical.json",
+      "type": "command"
+    },
+    {
+      "file": "valid/command_app_shutdown.json",
+      "canonical": "valid/command_app_shutdown.canonical.json",
+      "type": "command"
+    },
+    {
+      "file": "valid/event_app_state.json",
+      "canonical": "valid/event_app_state.canonical.json",
+      "type": "event"
+    }
+  ],
+  "invalid": [
+    {
+      "file": "invalid/not_json.json",
+      "code": "not_json",
+      "path": ""
+    },
+    {
+      "file": "invalid/array_root.json",
+      "code": "not_json",
+      "path": ""
+    },
+    {
+      "file": "invalid/wrong_protocol.json",
+      "code": "invalid_envelope",
+      "path": "protocol"
+    },
+    {
+      "file": "invalid/version_2.json",
+      "code": "unsupported_version",
+      "path": "v"
+    },
+    {
+      "file": "invalid/version_float.json",
+      "code": "invalid_envelope",
+      "path": "v"
+    },
+    {
+      "file": "invalid/unknown_type.json",
+      "code": "unknown_type",
+      "path": "type"
+    },
+    {
+      "file": "invalid/bad_id.json",
+      "code": "invalid_envelope",
+      "path": "id"
+    },
+    {
+      "file": "invalid/negative_ts.json",
+      "code": "invalid_envelope",
+      "path": "ts"
+    },
+    {
+      "file": "invalid/missing_body.json",
+      "code": "invalid_envelope",
+      "path": "body"
+    },
+    {
+      "file": "invalid/heartbeat_missing_seq.json",
+      "code": "invalid_message",
+      "path": "body.seq"
+    },
+    {
+      "file": "invalid/hello_no_versions.json",
+      "code": "invalid_message",
+      "path": "body.protocol_versions"
+    },
+    {
+      "file": "invalid/hello_name_too_long.json",
+      "code": "invalid_message",
+      "path": "body.node_name"
+    },
+    {
+      "file": "invalid/hello_version_zero.json",
+      "code": "invalid_message",
+      "path": "body.protocol_versions[1]"
+    },
+    {
+      "file": "invalid/volume_without_capability.json",
+      "code": "invalid_message",
+      "path": "body.devices[1].volume"
+    },
+    {
+      "file": "invalid/battery_out_of_range.json",
+      "code": "invalid_message",
+      "path": "body.devices[0].battery_level"
+    },
+    {
+      "file": "invalid/volume_string.json",
+      "code": "invalid_message",
+      "path": "body.devices[0].volume"
+    },
+    {
+      "file": "invalid/muted_number.json",
+      "code": "invalid_message",
+      "path": "body.devices[0].muted"
+    },
+    {
+      "file": "invalid/complete_with_removed.json",
+      "code": "invalid_message",
+      "path": "body.removed"
+    },
+    {
+      "file": "invalid/empty_display_name.json",
+      "code": "invalid_message",
+      "path": "body.devices[2].display_name"
+    },
+    {
+      "file": "invalid/command_unknown_action.json",
+      "code": "unsupported_action",
+      "path": "body.action"
+    },
+    {
+      "file": "invalid/command_missing_level.json",
+      "code": "invalid_message",
+      "path": "body.args.level"
+    },
+    {
+      "file": "invalid/command_level_too_high.json",
+      "code": "invalid_message",
+      "path": "body.args.level"
+    },
+    {
+      "file": "invalid/command_level_float.json",
+      "code": "invalid_message",
+      "path": "body.args.level"
+    },
+    {
+      "file": "invalid/command_device_target_for_media.json",
+      "code": "invalid_message",
+      "path": "body.target.device_id"
+    },
+    {
+      "file": "invalid/command_target_for_refresh.json",
+      "code": "invalid_message",
+      "path": "body.target.session_id"
+    },
+    {
+      "file": "invalid/ack_rejected_without_reason.json",
+      "code": "invalid_message",
+      "path": "body.reason_code"
+    },
+    {
+      "file": "invalid/ack_completed_with_reason.json",
+      "code": "invalid_message",
+      "path": "body.reason_code"
+    },
+    {
+      "file": "invalid/ack_unknown_status.json",
+      "code": "invalid_message",
+      "path": "body.status"
+    },
+    {
+      "file": "invalid/stream_negative_frames.json",
+      "code": "invalid_message",
+      "path": "body.stream.delivered_frames"
+    },
+    {
+      "file": "invalid/session_bool_string.json",
+      "code": "invalid_message",
+      "path": "body.session.can_seek"
+    },
+    {
+      "file": "invalid/event_empty_device_id.json",
+      "code": "invalid_message",
+      "path": "body.device_id"
+    },
+    {
+      "synthetic": "oversize",
+      "code": "too_large",
+      "path": ""
+    },
+    {
+      "file": "invalid/lone_surrogate.json",
+      "code": "invalid_message",
+      "path": "body.devices[0].display_name"
+    },
+    {
+      "file": "invalid/version_exponent.json",
+      "code": "invalid_envelope",
+      "path": "v"
+    },
+    {
+      "file": "invalid/ts_too_big.json",
+      "code": "invalid_envelope",
+      "path": "ts"
+    },
+    {
+      "file": "invalid/type_number.json",
+      "code": "invalid_envelope",
+      "path": "type"
+    },
+    {
+      "file": "invalid/leading_zero.json",
+      "code": "not_json",
+      "path": ""
+    },
+    {
+      "file": "invalid/trailing_garbage.json",
+      "code": "not_json",
+      "path": ""
+    },
+    {
+      "file": "invalid/trailing_comma.json",
+      "code": "not_json",
+      "path": ""
+    },
+    {
+      "file": "invalid/seq_null.json",
+      "code": "invalid_message",
+      "path": "body.seq"
+    },
+    {
+      "file": "invalid/name_65_emoji.json",
+      "code": "invalid_message",
+      "path": "body.devices[0].display_name"
+    },
+    {
+      "file": "invalid/command_target_for_master_volume.json",
+      "code": "invalid_message",
+      "path": "body.target.device_id"
+    }
+  ]
+}

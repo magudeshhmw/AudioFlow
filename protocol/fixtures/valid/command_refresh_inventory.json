@@ -1,0 +1,14 @@
+{
+  "protocol": "audioflow",
+  "v": 1,
+  "type": "command",
+  "id": "m-0007",
+  "ts": 1766050000000,
+  "from": "android-51be0d44",
+  "body": {
+    "command_id": "cmd-5",
+    "action": "refresh_inventory",
+    "target": {},
+    "args": {}
+  }
+}

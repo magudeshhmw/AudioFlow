@@ -1,0 +1,29 @@
+{
+  "comment": "protocol/PAIRING.md test vectors. Keys are test-only. Regenerate with AUDIOFLOW_WRITE_PAIRING_VECTORS=1 (tests/AudioFlow.Sync.Tests).",
+  "pc_spki_b64": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEE/bv0w3vzEOEhW2cyne0d1fUVFxGzCcamLsG8gCbKp4fxgoKdndP8S76bXNX8oV+F3qactFOeHCvGOhEHyzJKQ==",
+  "phone_spki_b64": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEg90M4vFK65Oxc/JFtnxajK0TWKYlI6fuyctHFEm3A3U4F5zy8pXQgGz17gIx0xCfIIR/vUtboFXTj4wZhsZ8GA==",
+  "phone_pkcs8_b64": "MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgz7DhmjSbRL0r8IQx2YqaMRkmfn2m2MhDc4rno6q7rGehRANCAASD3Qzi8Urrk7Fz8kW2fFqMrRNYpiUjp+7Jy0cUSbcDdTgXnPLyldCAbPXuAjHTEJ8ghH+9S1ugVdOPjBmGxnwY",
+  "pc_nonce_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "phone_nonce_hex": "fffefdfcfbfaf9f8f7f6f5f4f3f2f1f0efeeedecebeae9e8e7e6e5e4e3e2e1e0",
+  "commit_hex": "e78ef827edacf9f2778d6449a12d411eb6d3c8b84c4c3027ed61bc1725e66b25",
+  "sas": "697566",
+  "node_id": "ph-0123456789ab",
+  "challenge_hex": "00070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9",
+  "auth_message_hex": "617564696f666c6f772d617574682d7631005b3059301306072a8648ce3d020106082a8648ce3d0301070342000413f6efd30defcc4384856d9cca77b47757d4545c46cc271a98bb06f2009b2a9e1fc60a0a76774ff12efa6d7357f2857e177a9a72d14e7870af18e8441f2cc929002000070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9000f70682d303132333435363738396162",
+  "auth_signature_b64": "Y/v/9ZAr12SWLRgLlNYwXK5B7PahVkdw2iQg3Z4xj02ut35F0eo10MImgAxtkp2GMR2sANAAazQwrM1FIUVSiQ==",
+  "pc_spki_sha256_hex": "a0926b77b1ff018be5ea8fbbc43ae5e2c9b285fd55a08f7c002bbe901bc5df4f",
+  "lp_examples": [
+    {
+      "in_hex": "",
+      "out_hex": "0000"
+    },
+    {
+      "in_hex": "ab",
+      "out_hex": "0001ab"
+    },
+    {
+      "in_hex": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "out_hex": "012ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    }
+  ]
+}

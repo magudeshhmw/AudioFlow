@@ -1,0 +1,1 @@
+{"protocol":"audioflow","v":1,"type":"hello","id":"m-0001","ts":1766050000000,"from":"pc-7f3a9c2e","body":{"node_name":"Desk PC","platform":"windows","app_version":"1.0.0","protocol_versions":[1],"features":["media_control","remote_volume"]}}

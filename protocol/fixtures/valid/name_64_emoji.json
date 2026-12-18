@@ -1,0 +1,83 @@
+{
+  "protocol": "audioflow",
+  "v": 1,
+  "type": "inventory",
+  "id": "m-0019",
+  "ts": 1766050000000,
+  "from": "pc-7f3a9c2e",
+  "body": {
+    "revision": 12,
+    "complete": true,
+    "devices": [
+      {
+        "device_id": "pc-7f3a9c2e/{0.0.0.00000000}.{5f4cdd68-ac9f-4c4c-a07e-d898ccefd001}",
+        "owner_id": "pc-7f3a9c2e",
+        "platform": "windows",
+        "display_name": "🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧🎧",
+        "manufacturer": null,
+        "model": null,
+        "device_category": "over_ear_headphones",
+        "connection_type": "bluetooth",
+        "connection_status": "connected",
+        "battery_level": 30,
+        "volume": 100,
+        "muted": false,
+        "capabilities": [
+          "audio_output",
+          "mute_control",
+          "volume_control",
+          "battery_status",
+          "connection_control",
+          "volume_control"
+        ],
+        "last_updated": 1766049999500,
+        "compatibility_status": "supported",
+        "compatibility_note": null
+      },
+      {
+        "device_id": "pc-7f3a9c2e/{0.0.0.00000000}.{28ee7dfe-f417-4060-807c-905a914b1b0f}",
+        "owner_id": "pc-7f3a9c2e",
+        "platform": "windows",
+        "display_name": "Speaker (Realtek(R) Audio)",
+        "manufacturer": "Realtek",
+        "model": null,
+        "device_category": "built_in_speaker",
+        "connection_type": "built_in",
+        "connection_status": "connected",
+        "battery_level": null,
+        "volume": 96,
+        "muted": false,
+        "capabilities": [
+          "volume_control",
+          "mute_control",
+          "audio_output",
+          "audio_capture"
+        ],
+        "last_updated": 1766049999500,
+        "compatibility_status": "supported",
+        "compatibility_note": null
+      },
+      {
+        "device_id": "pc-7f3a9c2e/{0.0.0.00000000}.{9a1b2c3d-0000-4000-8000-000000000001}",
+        "owner_id": "pc-7f3a9c2e",
+        "platform": "windows",
+        "display_name": "Écran – Salon 🎧",
+        "manufacturer": null,
+        "model": null,
+        "device_category": "hologram_projector",
+        "connection_type": "hdmi",
+        "connection_status": "unavailable",
+        "battery_level": null,
+        "volume": null,
+        "muted": null,
+        "capabilities": [
+          "audio_output"
+        ],
+        "last_updated": 1766049000000,
+        "compatibility_status": "limited",
+        "compatibility_note": "Unplugged.\tSays \"no signal\" \\ check cable\nLine 2\u0001"
+      }
+    ],
+    "removed": []
+  }
+}

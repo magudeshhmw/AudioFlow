@@ -1,0 +1,13 @@
+bin/
+obj/
+artifacts/
+*.user
+.vs/
+
+# signing keys and machine-local files: never commit
+*.jks
+*.keystore
+*.p12
+*.pfx
+local.properties
+.gradle/

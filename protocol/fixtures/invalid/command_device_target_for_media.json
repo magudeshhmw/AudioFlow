@@ -1,0 +1,17 @@
+{
+  "protocol": "audioflow",
+  "v": 1,
+  "type": "command",
+  "id": "m-0006",
+  "ts": 1766050000000,
+  "from": "android-51be0d44",
+  "body": {
+    "command_id": "cmd-4",
+    "action": "media_toggle",
+    "target": {
+      "session_id": "chrome.exe",
+      "device_id": "pc/1"
+    },
+    "args": {}
+  }
+}

@@ -1,0 +1,102 @@
+<UserControl x:Class="AudioFlow.App.Views.DiagnosticsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <!-- Diagnostics -->
+        <Grid Margin="0,0,0,18">
+            <Border Style="{StaticResource ShadowLayer}"/>
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,10">
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                            <Button Style="{StaticResource SoftButton}" Content="Refresh" Command="{Binding RefreshDiagnosticsCommand}"/>
+                            <Button Style="{StaticResource SoftButton}" Content="Copy" Command="{Binding CopyDiagnosticsCommand}" Margin="6,0,0,0"/>
+                            <Button Style="{StaticResource SoftButton}" Content="Export…" Command="{Binding ExportDiagnosticsCommand}" Margin="6,0,0,0"/>
+                            <Button Style="{StaticResource SoftButton}" Content="Open logs" Command="{Binding OpenLogsCommand}" Margin="6,0,0,0"/>
+                        </StackPanel>
+                        <TextBlock Text="Diagnostics &amp; compatibility" Style="{StaticResource SectionTitle}" VerticalAlignment="Center"/>
+                    </DockPanel>
+                    <ItemsControl ItemsSource="{Binding Compatibility}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border x:Name="b" CornerRadius="10" Padding="14,10" Margin="0,0,0,8" Background="{DynamicResource SubtleFill}">
+                                    <DockPanel>
+                                        <TextBlock x:Name="ic" Text="&#xE946;" Style="{StaticResource Icon}" VerticalAlignment="Top" Margin="0,1,12,0" Foreground="{DynamicResource Accent}"/>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Title}" Style="{StaticResource Body}" FontWeight="SemiBold"/>
+                                            <TextBlock Text="{Binding Detail}" Style="{StaticResource Secondary}" Margin="0,2,0,0"/>
+                                        </StackPanel>
+                                    </DockPanel>
+                                </Border>
+                                <DataTemplate.Triggers>
+                                    <DataTrigger Binding="{Binding Severity}" Value="Warning">
+                                        <Setter TargetName="b" Property="Background" Value="{DynamicResource WarnSoft}"/>
+                                        <Setter TargetName="ic" Property="Text" Value="&#xE7BA;"/>
+                                        <Setter TargetName="ic" Property="Foreground" Value="{DynamicResource Warn}"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Severity}" Value="Problem">
+                                        <Setter TargetName="b" Property="Background" Value="{DynamicResource BadSoft}"/>
+                                        <Setter TargetName="ic" Property="Text" Value="&#xEA39;"/>
+                                        <Setter TargetName="ic" Property="Foreground" Value="{DynamicResource Bad}"/>
+                                    </DataTrigger>
+                                </DataTemplate.Triggers>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <Expander Header="Technical report" IsExpanded="True" Margin="0,8,0,0" Foreground="{DynamicResource TextPrimary}">
+                        <TextBox Text="{Binding DiagnosticsText, Mode=OneWay}" IsReadOnly="True" FontFamily="Cascadia Mono, Consolas" FontSize="11.5"
+                                 Height="260" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" TextWrapping="NoWrap" Margin="0,10,0,0"/>
+                    </Expander>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+
+        <!-- Live output telemetry -->
+        <Grid>
+            <Border Style="{StaticResource ShadowLayer}"/>
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Live output health" Style="{StaticResource SectionTitle}" Margin="0,0,0,4"/>
+                    <TextBlock Text="Measured by the audio engine. A re-sync is a small timing correction; dropouts mean the device asked for audio that wasn't ready."
+                               Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                    <Grid Margin="0,0,0,6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2.4*"/><ColumnDefinition Width="1.3*"/><ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="DEVICE" Style="{StaticResource Caption}"/>
+                        <TextBlock Grid.Column="1" Text="STATUS" Style="{StaticResource Caption}"/>
+                        <TextBlock Grid.Column="2" Text="LATENCY" Style="{StaticResource Caption}"/>
+                        <TextBlock Grid.Column="3" Text="CLOCK DRIFT" Style="{StaticResource Caption}"/>
+                        <TextBlock Grid.Column="4" Text="RE-SYNCS" Style="{StaticResource Caption}"/>
+                        <TextBlock Grid.Column="5" Text="DROPOUTS" Style="{StaticResource Caption}"/>
+                    </Grid>
+                    <ItemsControl ItemsSource="{Binding Outputs}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="{DynamicResource Divider}" BorderThickness="0,1,0,0" Padding="0,9">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="2.4*"/><ColumnDefinition Width="1.3*"/><ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding Name}" Style="{StaticResource Body}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                            <Ellipse Style="{StaticResource StatusDot}" Tag="{Binding StatusLevel}" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                            <TextBlock Text="{Binding StatusText}" Style="{StaticResource Secondary}"/>
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="2" Text="{Binding LatencyMs, StringFormat={}{0:0} ms}" Style="{StaticResource Secondary}"/>
+                                        <TextBlock Grid.Column="3" Text="{Binding DriftPpm, StringFormat={}{0:0.0} ppm}" Style="{StaticResource Secondary}"/>
+                                        <TextBlock Grid.Column="4" Text="{Binding Resyncs}" Style="{StaticResource Secondary}"/>
+                                        <TextBlock Grid.Column="5" Text="{Binding Underruns}" Style="{StaticResource Secondary}"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </StackPanel>
+</UserControl>

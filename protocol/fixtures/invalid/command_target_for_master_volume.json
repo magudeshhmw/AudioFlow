@@ -1,0 +1,18 @@
+{
+  "protocol": "audioflow",
+  "v": 1,
+  "type": "command",
+  "id": "m-0106",
+  "ts": 1766050000000,
+  "from": "android-51be0d44",
+  "body": {
+    "command_id": "cmd-15",
+    "action": "set_master_volume",
+    "target": {
+      "device_id": "x"
+    },
+    "args": {
+      "level": 3
+    }
+  }
+}

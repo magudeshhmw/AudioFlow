@@ -1,0 +1,26 @@
+{
+  "protocol": "audioflow",
+  "v": 1,
+  "type": "event",
+  "id": "m-0013",
+  "ts": 1766050000000,
+  "from": "pc-7f3a9c2e",
+  "body": {
+    "kind": "media_session_changed",
+    "session": {
+      "session_id": "chrome.exe",
+      "app_name": "Chrome",
+      "title": "Song \"A\"",
+      "artist": "Artist",
+      "album": "",
+      "state": "buffering",
+      "position_ms": null,
+      "duration_ms": 68000,
+      "can_play": true,
+      "can_pause": false,
+      "can_next": false,
+      "can_previous": false,
+      "can_seek": "yes"
+    }
+  }
+}

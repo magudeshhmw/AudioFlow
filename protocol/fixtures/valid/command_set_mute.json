@@ -1,0 +1,19 @@
+{
+  "protocol": "audioflow",
+  "v": 1,
+  "type": "command",
+  "id": "m-0004",
+  "ts": 1766050000000,
+  "from": "android-51be0d44",
+  "body": {
+    "command_id": "cmd-2",
+    "action": "set_mute",
+    "target": {
+      "device_id": "pc-7f3a9c2e/{0.0.0.00000000}.{28ee7dfe-f417-4060-807c-905a914b1b0f}"
+    },
+    "args": {
+      "muted": true,
+      "extra": 1
+    }
+  }
+}

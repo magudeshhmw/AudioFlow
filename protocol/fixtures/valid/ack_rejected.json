@@ -1,0 +1,14 @@
+{
+  "protocol": "audioflow",
+  "v": 1,
+  "type": "ack",
+  "id": "m-0009",
+  "ts": 1766050000000,
+  "from": "pc-7f3a9c2e",
+  "body": {
+    "command_id": "cmd-9",
+    "status": "rejected",
+    "reason_code": "quota_exceeded",
+    "message": "Not now"
+  }
+}

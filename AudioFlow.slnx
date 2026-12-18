@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AudioFlow.App/AudioFlow.App.csproj" />
+    <Project Path="src/AudioFlow.Core/AudioFlow.Core.csproj" />
+    <Project Path="src/AudioFlow.Poc/AudioFlow.Poc.csproj" />
+    <Project Path="src/AudioFlow.Protocol/AudioFlow.Protocol.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AudioFlow.Tests/AudioFlow.Tests.csproj" />
+  </Folder>
+</Solution>
