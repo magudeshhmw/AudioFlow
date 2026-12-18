@@ -30,7 +30,7 @@ Play your PC's sound on several speakers and headphones at once (Bluetooth, USB,
 - [Screenshots](#screenshots)
 - [Installation](#installation)
 - [Quick start](#quick-start)
-- [Local setup from source](#local-setup-from-source): [Windows](#windows) · [macOS](#macos) · [Linux](#linux)
+- [Local setup from source](#local-setup-from-source): [one command](#-one-command-recommended) · [Windows](#windows) · [macOS](#macos) · [Linux](#linux)
 - [Architecture](#architecture)
 - [Tech stack](#tech-stack)
 - [Project structure](#project-structure)
@@ -126,6 +126,46 @@ Hear an echo between speakers in the same room? Turn on **Speakers in the same r
 ---
 
 ## Local setup from source
+
+### ⚡ One command (recommended)
+Open a terminal, paste **one** line, done. The script installs every missing tool, clones the code (or updates it), builds, and opens the app. Run it again any time to update.
+
+**Windows**: open **PowerShell** and paste:
+```powershell
+irm https://raw.githubusercontent.com/magudeshhmw/AudioFlow/main/scripts/install.ps1 | iex
+```
+Git (via winget) → code in `%USERPROFILE%\AudioFlow` → .NET 10 SDK (user folder, no admin) → build → **AudioFlow opens**.
+
+**Windows + Android app** (also builds the APK and installs + opens it on a USB-connected phone):
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/magudeshhmw/AudioFlow/main/scripts/install.ps1))) -Android
+```
+
+**macOS / Linux**: open **Terminal** and paste:
+```bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/magudeshhmw/AudioFlow/main/scripts/install.sh)"
+```
+Homebrew + Git (macOS) → code in `~/AudioFlow` → Java 17 → Android SDK (licences accepted for you) → build the APK → **installs and opens AudioFlow on a USB-connected phone**. On Linux no admin rights are needed (Java and the SDK go into your home folder).
+
+| Option | Windows (PowerShell) | macOS / Linux (environment variable) |
+|---|---|---|
+| Another branch | `-Branch dev` | `AUDIOFLOW_BRANCH=dev` |
+| Another folder | `-Dir D:\code\AudioFlow` | `AUDIOFLOW_DIR=~/code/AudioFlow` |
+| Run the tests too | `-Test` | `AUDIOFLOW_TEST=1` |
+| Android app only | `-AndroidOnly` | (default on macOS / Linux) |
+| Build but don't open | `-NoRun` | — |
+
+Example with options:
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/magudeshhmw/AudioFlow/main/scripts/install.ps1))) -Branch main -Android -Test
+```
+```bash
+AUDIOFLOW_BRANCH=main AUDIOFLOW_TEST=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/magudeshhmw/AudioFlow/main/scripts/install.sh)"
+```
+
+> **Phone:** turn on *Developer options → USB debugging*, connect by USB and accept the prompt on the phone. If the phone already has AudioFlow from the Releases page, uninstall it first (different signing key); the script tells you.
+
+### Step by step (if you prefer)
 
 ```bash
 git clone https://github.com/magudeshhmw/AudioFlow.git
@@ -253,7 +293,7 @@ AudioFlow/
 ├── mobile/                   # Android app (app, protocol, sync modules)
 ├── protocol/                 # specs + shared test vectors (C# and Kotlin)
 ├── tests/                    # C# tests
-├── scripts/                  # one-command local setup
+├── scripts/                  # install.ps1 / install.sh (one command), setup scripts
 ├── build/                    # installer build
 └── docs/                     # architecture, plan, compatibility, test strategy
 ```

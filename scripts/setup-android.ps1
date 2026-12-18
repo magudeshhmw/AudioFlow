@@ -3,7 +3,9 @@
      .\scripts\setup-android.ps1 -Install   # build and install (USB debugging on)
    Needs JDK 17 and the Android SDK; installing Android Studio once gives you both. #>
 param([switch]$Install)
-$ErrorActionPreference = 'Stop'
+# 'Continue': native tools (git, dotnet, gradle) write progress to stderr, which Windows PowerShell
+# would otherwise turn into errors. Every tool's exit code is checked explicitly instead.
+$ErrorActionPreference = 'Continue'
 Set-Location (Join-Path (Split-Path $PSScriptRoot -Parent) 'mobile')
 if (-not $env:JAVA_HOME) {
     $studioJdk = "$env:ProgramFiles\Android\Android Studio\jbr"

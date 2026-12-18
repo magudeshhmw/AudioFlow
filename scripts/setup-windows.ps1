@@ -6,7 +6,9 @@
   Needs: Windows 10 (1809+) or 11, internet for the first run. No admin rights: .NET goes to your user folder.
 #>
 param([switch]$Test, [switch]$Installer, [switch]$NoRun)
-$ErrorActionPreference = 'Stop'
+# 'Continue': native tools (git, dotnet, gradle) write progress to stderr, which Windows PowerShell
+# would otherwise turn into errors. Every tool's exit code is checked explicitly instead.
+$ErrorActionPreference = 'Continue'
 $root = Split-Path $PSScriptRoot -Parent
 Set-Location $root
 
@@ -25,7 +27,7 @@ $dotnet = Find-Sdk10
 if (-not $dotnet) {
     Write-Host "Not found. Installing the official .NET 10 SDK into your user folder (about 250 MB)..."
     $script = Join-Path $env:TEMP 'dotnet-install.ps1'
-    Invoke-WebRequest 'https://dot.net/v1/dotnet-install.ps1' -OutFile $script -UseBasicParsing
+    Invoke-WebRequest 'https://dot.net/v1/dotnet-install.ps1' -OutFile $script -UseBasicParsing -ErrorAction Stop
     & $script -Channel 10.0 -InstallDir "$env:LOCALAPPDATA\Microsoft\dotnet"
     $dotnet = "$env:LOCALAPPDATA\Microsoft\dotnet\dotnet.exe"
 }
